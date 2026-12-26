@@ -139,9 +139,6 @@ export async function simulationOnNgspice(onLog) {
         // Ignore if FS is not exposed
     }
 
-
-
-
     // --- SAR ADC State Machine (Runs in JS) ---
     const VREF = 3.3;
     const N_BITS = 4;
@@ -196,10 +193,6 @@ export async function simulationOnNgspice(onLog) {
         }
         return 0;
     }, 'iiii');
-
-
-
-
 
 
 
