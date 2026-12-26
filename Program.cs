@@ -18,7 +18,7 @@ var clicks = new ObservableValue<int>(0);
 // var adcSimulator = new SarAdcSimulator();
 await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
-await NgspiceInterop.InitNgspice();
+
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
@@ -45,16 +45,41 @@ await Application.Create()
                     }.Height(300),
                     new Button()
                         .Content("Click")
-                        .OnClick(() => clicks.Value++))))
+                        .OnClick(() => {
+                            clicks.Value++;
+
+                            string netlist = string.Join('\n',
+                            [
+                                "* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + C# Feedback)",
+                                ".param VREF=3.3",
+                                "Vin ain 0 SIN(1.65 1.5 25k)",
+                                "Vsmp smp 0 PULSE(0 3.3 0 10n 10n 400n 5u)",
+                                "Vclk clk 0 PULSE(0 3.3 800n 10n 10n 490n 1u)",
+                                "S1 ain sh smp 0 SW_MOD",
+                                "Chold sh 0 10p",
+                                ".model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)",
+                                "Vdac vdac 0 EXTERNAL",
+                                "Bcomp comp 0 V = 1.65 * (1 + tanh(1000 * (V(sh) - V(vdac))))",
+                                ".save v(smp) v(clk) v(comp) v(sh) v(vdac)",
+                                ".tran 25n 25u",
+                                ".end"
+                            ]);
+
+                            Task.Run(async () =>
+                            {
+                                try
+                                {
+                                    await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+                                }
+                                catch (Exception ex)
+                                {
+                                    // Always log or handle exceptions here!
+                                    Console.WriteLine($"Background task failed: {ex.Message}");
+                                }
+                            });
+                        }))))
     .RunAsync();
 
-
-// partial class JsInterop
-// {
-//     [SupportedOSPlatform("browser")]
-//     [JSImport("default", "MyInterop")]
-//     public static partial Task<JSObject> CreateNgspice();
-// }
 
 
 
@@ -62,7 +87,9 @@ partial class NgspiceInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
-    public static partial Task InitNgspice();
+    public static partial Task InitNgspice(
+        [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
+    );
 }
 
     // [SupportedOSPlatform("browser")]

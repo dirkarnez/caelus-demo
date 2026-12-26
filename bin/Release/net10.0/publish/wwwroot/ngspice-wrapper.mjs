@@ -120,7 +120,7 @@ import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff88
 // export function isRunning() {
 //     return ngspice._ngSpice_running() !== 0;
 // }
-export async function simulationOnNgspice() {
+export async function simulationOnNgspice(onLog) {
     const ngspice = await createNgspice();
     // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
     try {
@@ -158,7 +158,8 @@ export async function simulationOnNgspice() {
 
     // 1. SendChar: Forward SPICE errors
     const sendChar = ngspice.addFunction((strPtr, id, userData) => {
-        console.log(ngspice.UTF8ToString(strPtr));
+        // console.log(ngspice.UTF8ToString(strPtr));
+        onLog(ngspice.UTF8ToString(strPtr));
         return 0;
     }, 'iiii');
 
