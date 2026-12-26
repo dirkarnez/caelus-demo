@@ -1,5 +1,5 @@
-[MewUI-playground](https://dirkarnez.github.io/MewUI-playground)
-================================================================
+[caelus-demo](https://dirkarnez.github.io/caelus-demo)
+======================================================
 ```
 dotnet workload install wasm-tools
 dotnet workload install wasm-tools-net10
