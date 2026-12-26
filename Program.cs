@@ -47,7 +47,7 @@ await Application.Create()
                         .Content("Click")
                         .OnClick(() => {
                             clicks.Value++;
-
+                            
                             string netlist = string.Join('\n',
                             [
                                 "* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + C# Feedback)",
@@ -103,11 +103,7 @@ partial class NgspiceInterop
     // [SupportedOSPlatform("browser")]
     // [JSImport("loadCircuit", "NgspiceInterop")]
     // public static partial int LoadCircuit(string netlist);
+
 //     [SupportedOSPlatform("browser")]
 //     [JSImport("sendCommand", "NgspiceInterop")]
 //     public static partial void SendCommand(string cmd);
-
-//     [SupportedOSPlatform("browser")]
-//     [JSImport("isRunning", "NgspiceInterop")]
-//     public static partial bool IsRunning();
-// }
