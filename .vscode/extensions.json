@@ -1,6 +1,7 @@
 {
     "recommendations": [
+        "github.vscode-github-actions",
         "ms-dotnettools.csdevkit",
-        "github.vscode-github-actions"
+        "ms-dotnettools.csharp"
     ]
 }
