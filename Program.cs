@@ -47,7 +47,7 @@ await Application.Create()
                         .Content("Click")
                         .OnClick(() => {
                             clicks.Value++;
-                            
+
                             string netlist = string.Join('\n',
                             [
                                 "* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + C# Feedback)",
@@ -77,6 +77,7 @@ await Application.Create()
                                     Console.WriteLine($"Background task failed: {ex.Message}");
                                 }
                             });
+                            // .GetAwaiter().GetResult();
                         }))))
     .RunAsync();
 
