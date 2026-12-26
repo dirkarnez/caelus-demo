@@ -1,4 +1,5 @@
 using System.Runtime.Versioning;
+using System.Runtime.InteropServices.JavaScript;
 
 using Aprillz.MewUI;
 using Aprillz.MewUI.Controls;
@@ -11,10 +12,19 @@ MewVGBrowserBackend.Register();
 
 var clicks = new ObservableValue<int>(0);
 
+// await JSHost.ImportAsync("MyInterop", "../createNgspicengspice-wrapper.mjs");
+// Task<JSObject> a = JsInterop.CreateNgspice();
+
+// var adcSimulator = new SarAdcSimulator();
+await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
+// _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
+await NgspiceInterop.InitNgspice();
+
+
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
     .BuildMainWindow(() => new Window()
-        .Title("MewUI_playground")
+        .Title("Naive SAR DAC")
         .Padding(16)
         .Content(
             new StackPanel()
@@ -38,3 +48,40 @@ await Application.Create()
                         .Content("Click")
                         .OnClick(() => clicks.Value++))))
     .RunAsync();
+
+
+// partial class JsInterop
+// {
+//     [SupportedOSPlatform("browser")]
+//     [JSImport("default", "MyInterop")]
+//     public static partial Task<JSObject> CreateNgspice();
+// }
+
+
+
+partial class NgspiceInterop
+{
+    [SupportedOSPlatform("browser")]
+    [JSImport("simulationOnNgspice", "NgspiceInterop")]
+    public static partial Task InitNgspice();
+}
+
+    // [SupportedOSPlatform("browser")]
+    // [JSImport("initNgspice", "NgspiceInterop")]
+    // public static partial Task InitNgspice(
+    //     [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog,
+    //     [JSMarshalAs<JSType.Function<JSType.Number, JSType.Number>>] Func<double, double> onGetDacVoltage,
+    //     [JSMarshalAs<JSType.Function<JSType.Number, JSType.Number, JSType.Number, JSType.Number, JSType.Number>>] Action<double, double, double, double, double> onTimestep
+    // );
+
+    // [SupportedOSPlatform("browser")]
+    // [JSImport("loadCircuit", "NgspiceInterop")]
+    // public static partial int LoadCircuit(string netlist);
+//     [SupportedOSPlatform("browser")]
+//     [JSImport("sendCommand", "NgspiceInterop")]
+//     public static partial void SendCommand(string cmd);
+
+//     [SupportedOSPlatform("browser")]
+//     [JSImport("isRunning", "NgspiceInterop")]
+//     public static partial bool IsRunning();
+// }
