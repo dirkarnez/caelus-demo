@@ -20,7 +20,6 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 await NgspiceInterop.InitNgspice();
 
-
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
     .BuildMainWindow(() => new Window()
