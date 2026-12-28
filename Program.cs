@@ -19,19 +19,11 @@ DispatcherTimer? simTimer = null;
 double freq = 20e6;
 double dt = 1e-9; // 1 ns step (1 GSa/s)
 
-var values = new ObservableCollection<double>
-{
-    10.5f,
-    22.0f,
-    15.8f
-};
+var inputSignalValues = new ObservableCollection<double>();
+var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
 
-// 2. 綁定至 MewCharts 的 LineSeries<T>
-var series = new LineSeries<double> 
-{ 
-    Name = "SAR ADC output",
-    Values = values 
-};
+var adcValues = new ObservableCollection<double>();
+var adcValuesSeries = new LineSeries<double> { Name = "SAR ADC output", Values = adcValues };
 
 var buttonText = new ObservableValue<string>("Start");
 
@@ -40,10 +32,12 @@ var clk = new ObservableValue<int>(0);
 var isRunning = new ObservableValue<bool>(false);
 isRunning.Changed += async () =>
 {
-    if (!running)
+    if (!isRunning.Value)
     {
         simTimer?.Stop();
         simTimer = null;
+
+        adcValues.Clear();
         return;
     }
 
@@ -57,7 +51,7 @@ isRunning.Changed += async () =>
         {
             Console.WriteLine("C# ticking");
             clk.Value++;
-            values.Add(30.2f);
+            inputSignalValues.Add(30.2f);
         });
         simTimer.Start();
     }
@@ -77,8 +71,6 @@ isRunning.Changed += async () =>
 await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
-
-
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
     .BuildMainWindow(() => new Window()
@@ -92,19 +84,9 @@ await Application.Create()
                         .Text("Caelus Demo")
                         .FontSize(18)
                         .Bold(),
-                    // new Label()
-                    //     .BindText(clicks, count => $"Clicked {count} times!"),
                     new CartesianChart
                     {
-                        Series =
-                        [
-                            new LineSeries<double>
-                            {
-                                Name = "Input signal",
-                                Values = new double[] { 2, 1, 3, 5, 3, 4, 6 }
-                            },
-                            series
-                        ],
+                        Series = [ inputSignalValuesSeries, adcValuesSeries ],
                         LegendPosition = LegendPosition.Right
                     }.Height(300),
                     new ToggleButton()
@@ -115,6 +97,8 @@ await Application.Create()
     .RunAsync();
 
 /*
+adcValues
+adcValuesSeries
 
 
 

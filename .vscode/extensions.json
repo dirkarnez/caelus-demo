@@ -2,6 +2,7 @@
     "recommendations": [
         "github.vscode-github-actions",
         "ms-dotnettools.csdevkit",
-        "ms-dotnettools.csharp"
+        "ms-dotnettools.csharp",
+        "ritwickdey.liveserver"
     ]
 }
