@@ -16,36 +16,36 @@ MewVGBrowserBackend.Register();
 
 DispatcherTimer? simTimer = null;
 
-var isRunning = new ObservableValue<bool>(false)
-    .OnChanged(async running =>
+var isRunning = new ObservableValue<bool>(false);
+isRunning.Changed += async () =>
+{
+    if (!running)
     {
-        if (!running)
-        {
-            simTimer?.Stop();
-            simTimer = null;
-            return;
-        }
+        simTimer?.Stop();
+        simTimer = null;
+        return;
+    }
 
-        try
-        {
-            await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
-            if (!isRunning.Value) return;
+    try
+    {
+        await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+        if (!isRunning.Value) return;
 
-            simTimer = new DispatcherTimer().IntervalMs(1000);
-            simTimer.OnTick(() =>
-            {
-                Console.WriteLine("C# ticking");
-                clk.Value++;
-                values.Add(30.2f);
-            });
-            simTimer.Start();
-        }
-        catch (Exception ex)
+        simTimer = new DispatcherTimer().IntervalMs(1000);
+        simTimer.OnTick(() =>
         {
-            Console.WriteLine($"Background task failed: {ex.Message}");
-            isRunning.Value = false;
-        }
-    });
+            Console.WriteLine("C# ticking");
+            clk.Value++;
+            values.Add(30.2f);
+        });
+        simTimer.Start();
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Background task failed: {ex.Message}");
+        isRunning.Value = false;
+    }
+}
 
 
 var buttonText = new ObservableValue<string>("Start");
