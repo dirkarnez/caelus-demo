@@ -21,8 +21,8 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
 // ObservableCollection — auto-updates when items are added/removed:
-var values = new ObservableCollection<ObservableValue<float>>();
-var series = new LineSeries<ObservableValue<float>> { Values = values };
+var values = new ObservableCollection<ObservableValue>();
+var series = new LineSeries<ObservableValue> { Values = values };
 
 
 
@@ -54,7 +54,7 @@ await Application.Create()
                         .OnClick(() => {
                             clicks.Value++;
 
-                            values.Add(new ObservableValue<float>(10.5f));  // chart updates automatically
+                            values.Add(new ObservableValue(10.5f));  // chart updates automatically
 
                             string netlist = string.Join('\n',
                             [
