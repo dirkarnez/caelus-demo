@@ -53,7 +53,7 @@ await Application.Create()
                         .OnClick(() => {
                             clicks.Value++;
 
-                            values.Add(new ObservableValue<float>(5));  // chart updates automatically
+                            values.Add(new ObservableValue<float>(10.5f));  // chart updates automatically
 
                             string netlist = string.Join('\n',
                             [
