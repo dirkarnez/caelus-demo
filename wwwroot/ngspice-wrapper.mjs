@@ -325,6 +325,24 @@ export async function simulationOnNgspice(onLog, onConversionComplete) {
         '.end'
     ].join('\n');
 
+
+    /*
+
+const netlist = [
+    '* Mixed-Signal Co-Sim: Verilog-Driven SAR ADC Analog Frontend',
+    '.param VREF=2',
+    'Vin ain 0 SIN({VREF/2} {VREF/2} 25MEG)',
+    'Vsmp smp 0 EXTERNAL',
+    'Vdac vdac 0 EXTERNAL',
+    'S1 ain sample_and_hold smp 0 SW_MOD',
+    'Chold sample_and_hold 0 10p',
+    '.model SW_MOD SW(Vt={VREF/2} Ron=10 Roff=1G)',
+    'Bcomp comp 0 V = {VREF/2} * (1 + tanh(1000 * (V(sample_and_hold) - V(vdac))))',
+    '.save v(smp) v(comp) v(sample_and_hold) v(vdac)',
+    '.end'
+];
+    */
+
     // Load circuit directly into memory via _ngSpice_Circ (bypasses FS & 'source' completely)
     const lines = netlist.split('\n');
     const ptrArray = ngspice._malloc((lines.length + 1) * 4);
