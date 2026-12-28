@@ -14,6 +14,42 @@ using LiveChartsCore.Measure;
 BrowserPlatform.Register();
 MewVGBrowserBackend.Register();
 
+DispatcherTimer? simTimer = null;
+
+var isRunning = new ObservableValue<bool>(false)
+    .OnChanged(async running =>
+    {
+        if (!running)
+        {
+            simTimer?.Stop();
+            simTimer = null;
+            return;
+        }
+
+        try
+        {
+            await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+            if (!isRunning.Value) return;
+
+            simTimer = new DispatcherTimer().IntervalMs(1000);
+            simTimer.OnTick(() =>
+            {
+                Console.WriteLine("C# ticking");
+                clk.Value++;
+                values.Add(30.2f);
+            });
+            simTimer.Start();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Background task failed: {ex.Message}");
+            isRunning.Value = false;
+        }
+    });
+
+
+var buttonText = new ObservableValue<string>("Start");
+
 var clk = new ObservableValue<int>(0);
 
 // await JSHost.ImportAsync("MyInterop", "../createNgspicengspice-wrapper.mjs");
@@ -69,7 +105,17 @@ await Application.Create()
                         LegendPosition = LegendPosition.Right
                     }.Height(300),
                     new Button()
-                        .Content("Start the ADC")
+                        .BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC")
+                        .OnClick(() => isRunning.Value = !isRunning.Value)
+                    )))
+    .RunAsync();
+
+/*
+
+
+
+                    new Button()
+                        .Content("Start")
                         .OnClick(() => {
 
 
@@ -117,10 +163,9 @@ await Application.Create()
                                 }
                             });
                             // .GetAwaiter().GetResult();
-                        }))))
-    .RunAsync();
-
-
+                        })
+                        
+*/
 
 
 partial class NgspiceInterop
