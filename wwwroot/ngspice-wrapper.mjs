@@ -133,7 +133,7 @@ export function setSampleVoltage(voltage) {
     currentSampleVoltage = voltage;
 }
 
-export async function simulationOnNgspice(onLog) {
+export async function simulationOnNgspice(onLog, onConversionComplete) {
     const ngspice = await createNgspice();
     // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
     try {
@@ -237,6 +237,8 @@ export async function simulationOnNgspice(onLog) {
         const clk = getVal('clk');
         const compOut = getVal('comp');
         const shActual = getVal('sh');
+
+        // onConversionComplete();
 
         // Falling edge of Sample clock -> Start conversion
         if (prevSmp >= 1.65 && smp < 1.65) {
