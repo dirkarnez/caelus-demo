@@ -45,8 +45,7 @@ isRunning.Changed += async () =>
         Console.WriteLine($"Background task failed: {ex.Message}");
         isRunning.Value = false;
     }
-}
-
+};
 
 var buttonText = new ObservableValue<string>("Start");
 
