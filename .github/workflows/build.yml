@@ -62,15 +62,14 @@ jobs:
           add: './bin/Release/net10.0/publish/wwwroot'
     
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6.0.0
         
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           # Upload entire repository
           path: './bin/Release/net10.0/publish/wwwroot'
           
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
-        
+        uses: actions/deploy-pages@v5.0.1
