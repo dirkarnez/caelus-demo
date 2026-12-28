@@ -120,6 +120,19 @@ import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff88
 // export function isRunning() {
 //     return ngspice._ngSpice_running() !== 0;
 // }
+
+let currentDacVoltage = 0.0;
+let currentSampleVoltage = 0.0;
+
+// Exported setters so C# (or Verilator JS) can update them anytime
+export function setDacVoltage(voltage) {
+    currentDacVoltage = voltage;
+}
+
+export function setSampleVoltage(voltage) {
+    currentSampleVoltage = voltage;
+}
+
 export async function simulationOnNgspice(onLog) {
     const ngspice = await createNgspice();
     // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
