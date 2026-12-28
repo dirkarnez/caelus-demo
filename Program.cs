@@ -27,7 +27,7 @@ var adcValuesSeries = new LineSeries<double> { Name = "SAR ADC output", Values =
 
 var buttonText = new ObservableValue<string>("Start");
 
-var clk = new ObservableValue<int>(0);
+var index = new ObservableValue<int>(0);
 
 var isRunning = new ObservableValue<bool>(false);
 isRunning.Changed += async () =>
@@ -37,7 +37,10 @@ isRunning.Changed += async () =>
         simTimer?.Stop();
         simTimer = null;
 
+        inputSignalValues.Clear();
         adcValues.Clear();
+
+        index.Value = 0;
         return;
     }
 
@@ -46,12 +49,11 @@ isRunning.Changed += async () =>
         await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
         if (!isRunning.Value) return;
 
-        simTimer = new DispatcherTimer().IntervalMs(1000);
+        simTimer = new DispatcherTimer().IntervalMs(500);
         simTimer.OnTick(() =>
         {
-            Console.WriteLine("C# ticking");
-            clk.Value++;
-            inputSignalValues.Add(30.2f);
+            index.Value++;
+            inputSignalValues.Add(System.Math.Sin(2 * System.Math.PI * 20e6 * (index.Value * 1e-9)) + 1);
         });
         simTimer.Start();
     }
@@ -107,8 +109,7 @@ adcValuesSeries
                         .OnClick(() => {
 
 
-                            // double x = i * 1e-9; // 1 ns step
-                            // values.Add(System.Math.Sin(2 * System.Math.PI * 20e6 * x) + 1);
+
                             
                             string netlist = string.Join('\n',
                             [
