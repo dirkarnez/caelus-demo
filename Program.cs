@@ -23,9 +23,9 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // ObservableCollection — auto-updates when items are added/removed:
 var values = new ObservableCollection<double>
 {
-    new(10.5f),
-    new(22.0f),
-    new(15.8f)
+    10.5f,
+    22.0f,
+    15.8f
 };
 
 // 2. 綁定至 MewCharts 的 LineSeries<T>
