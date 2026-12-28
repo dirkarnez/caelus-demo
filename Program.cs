@@ -110,7 +110,8 @@ await Application.Create()
                     new ToggleButton()
                         .BindIsChecked(isRunning)
                         .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC"))
-                    )
+                )
+        ))
     .RunAsync();
 
 /*
