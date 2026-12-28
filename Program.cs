@@ -37,31 +37,48 @@ isRunning.Changed += async () =>
         simTimer?.Stop();
         simTimer = null;
 
-        inputSignalValues.Clear();
-        adcValues.Clear();
+        // inputSignalValues.Clear();
+        // adcValues.Clear();
 
-        index.Value = 0;
+        // index.Value = 0;
         return;
     }
-
-    try
+    else
     {
-        await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
-        if (!isRunning.Value) return;
-
-        simTimer = new DispatcherTimer().IntervalMs(500);
-        simTimer.OnTick(() =>
+         try
         {
-            index.Value++;
-            inputSignalValues.Add(System.Math.Sin(2 * System.Math.PI * 20e6 * (index.Value * 1e-9)) + 1);
-        });
-        simTimer.Start();
+            await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+            
+            if (!isRunning.Value) {
+                return;
+            }
+
+            simTimer = new DispatcherTimer().IntervalMs(500);
+            simTimer.OnTick(() =>
+            {
+                index.Value++;
+
+                if (index.Value >= 50)
+                {
+                    isRunning.Value = false;
+                }
+                else
+                {
+                    double x = Math.Sin(2 * Math.PI * 20e6 * (index.Value * 1e-9)) + 1;
+                    inputSignalValues.Add(x);
+                    // adcValues.Add(x);
+                }
+            });
+            simTimer.Start();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Background task failed: {ex.Message}");
+            isRunning.Value = false;
+        }
     }
-    catch (Exception ex)
-    {
-        Console.WriteLine($"Background task failed: {ex.Message}");
-        isRunning.Value = false;
-    }
+
+
 };
 
 
@@ -83,7 +100,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text("Caelus Demo")
+                        .Text("Caelus Demo (x-axis: nanoseconds, y-axis: voltage)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart
@@ -93,7 +110,7 @@ await Application.Create()
                     }.Height(300),
                     new ToggleButton()
                         .BindIsChecked(isRunning)
-                        .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC"))
+                        .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC until t = 50ns"))
                 )
         ))
     .RunAsync();
