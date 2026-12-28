@@ -19,6 +19,10 @@ var clicks = new ObservableValue<int>(0);
 await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
+// ObservableCollection — auto-updates when items are added/removed:
+var values = new ObservableCollection<ObservableValue<float>>();
+
+
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
@@ -40,13 +44,15 @@ await Application.Create()
                         Series =
                         [
                             new LineSeries<double>(2, 1, 3, 5, 3, 4, 6),
-                            new LineSeries<double>(4, 2, 5, 2, 4, 5, 3),
+                            new LineSeries<ObservableValue> { Values = values }
                         ],
                     }.Height(300),
                     new Button()
                         .Content("Click")
                         .OnClick(() => {
                             clicks.Value++;
+
+                            values.Add(new ObservableValue(5));  // chart updates automatically
 
                             string netlist = string.Join('\n',
                             [
