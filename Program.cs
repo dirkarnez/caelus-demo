@@ -109,8 +109,8 @@ await Application.Create()
                     }.Height(300),
                     new ToggleButton()
                         .BindIsChecked(isRunning)
-                        .Content(new TextBlock()
-                            .BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC"))
+                        .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC"))
+                    )
     .RunAsync();
 
 /*
