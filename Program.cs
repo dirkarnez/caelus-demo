@@ -47,11 +47,11 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text("Hello, MewUI")
+                        .Text("Caelus Demo")
                         .FontSize(18)
                         .Bold(),
-                    new Label()
-                        .BindText(clicks, count => $"Clicked {count} times!"),
+                    // new Label()
+                    //     .BindText(clicks, count => $"Clicked {count} times!"),
                     new CartesianChart
                     {
                         Series =
@@ -66,7 +66,7 @@ await Application.Create()
                         LegendPosition = LegendPosition.Right
                     }.Height(300),
                     new Button()
-                        .Content("Click")
+                        .Content("Start the ADC")
                         .OnClick(() => {
                             clicks.Value++;
                             
