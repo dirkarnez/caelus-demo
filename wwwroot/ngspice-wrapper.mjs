@@ -197,6 +197,7 @@ export async function simulationOnNgspice(onLog) {
 
 
     // 3. GetVSRCData: SPICE pulls the DAC voltage from JS on every timestep
+    // Voltage Source
     // Signature: int GetVSRCData(double* voltage, double time, char* nodeName, int id, void* userData)
     const getVSRCData = ngspice.addFunction((voltPtr, time, nodeNamePtr, id, userData) => {
         const nodeName = ngspice.UTF8ToString(nodeNamePtr).toLowerCase();
@@ -279,13 +280,23 @@ export async function simulationOnNgspice(onLog) {
         0  // userData
     );
 
+    /*
+    20Mhz = 50ns per period  
+    y = sin(2*pi*20*10^6 * x) + 1
+
+    sin(2*pi*20*10^6 * (1*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (1e-8)) + 1 = 1.9510565162951536
+    sin(2*pi*20*10^6 * (2*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (2e-8)) + 1 = 1.5877852522924734
+    sin(2*pi*20*10^6 * (3*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (3e-8)) + 1 = 0.412214747707527
+    sin(2*pi*20*10^6 * (4*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (4e-8)) + 1 = 0.04894348370484636
+    sin(2*pi*20*10^6 * (5*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (5e-8)) + 1 = 0.9999999999999998
+    */
+
+
     // 6. Pure SPICE Netlist (NO leading newline, NO leading indentation)
     const netlist = [
         '* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + JS Feedback)',
         '.param VREF=2',
-        'Vin ain 0 SIN(1 1 25MEG)',
-        'Vsample sample 0 PULSE(0 3.3 0 10n 10n 400n 5u)',
-
+        'Vin ain 0 SIN(1 1 25MEG)', /*  defines a 25 MHz sine wave voltage source that oscillates between 0 V and 2 V. */
         
         'S1 ain sample_and_hold sample 0 SW_MOD',
         'Chold sample_and_hold 0 10p',
