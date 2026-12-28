@@ -108,7 +108,6 @@ await Application.Create()
                                     });
                                     startTimer.Start();
                                     startTimer.Stop();
-                                    startTimer.Tick = null;
                                     startTimer = null;
                                 }
                                 catch (Exception ex)
