@@ -45,7 +45,7 @@ await Application.Create()
                         Series =
                         [
                             new LineSeries<double>(2, 1, 3, 5, 3, 4, 6),
-                            new LineSeries<ObservableValue> { Values = values }
+                            new LineSeries<ObservableValue<float>> { Values = values }
                         ],
                     }.Height(300),
                     new Button()
