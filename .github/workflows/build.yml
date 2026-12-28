@@ -31,6 +31,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - run: |
+          sudo apt update && sudo apt install -y ccache && \
+          cd /opt && \
+          wget https://github.com/dirkarnez/verilator-prebuilt/releases/download/v5.054/verilator-v5.054-ubuntu-latest.zip && \
+          unzip verilator-v5.054-ubuntu-latest.zip -d verilator && \
+          cd ./verilator && \
+          sudo chmod -R +x . && \
+          ls
+          
+      - uses: emscripten-core/setup-emsdk@v15
+        
+      # - run: |
+      #     sudo chmod -R +x . && \
+      #     ./local-build.sh
         
       - uses: actions/setup-dotnet@v6
         with:
