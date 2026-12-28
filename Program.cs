@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Runtime.InteropServices.JavaScript;
 using System.Collections.ObjectModel;
@@ -13,7 +14,7 @@ using LiveChartsCore.Measure;
 BrowserPlatform.Register();
 MewVGBrowserBackend.Register();
 
-var clicks = new ObservableValue<int>(0);
+var clk = new ObservableValue<int>(0);
 
 // await JSHost.ImportAsync("MyInterop", "../createNgspicengspice-wrapper.mjs");
 // Task<JSObject> a = JsInterop.CreateNgspice();
@@ -22,7 +23,9 @@ var clicks = new ObservableValue<int>(0);
 await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
-// ObservableCollection — auto-updates when items are added/removed:
+double freq = 20e6;
+double dt = 1e-9; // 1 ns step (1 GSa/s)
+
 var values = new ObservableCollection<double>
 {
     10.5f,
@@ -68,9 +71,10 @@ await Application.Create()
                     new Button()
                         .Content("Start the ADC")
                         .OnClick(() => {
-                            clicks.Value++;
-                            
-                            values.Add(30.2f); // 新增點
+
+
+                            // double x = i * 1e-9; // 1 ns step
+                            // values.Add(System.Math.Sin(2 * System.Math.PI * 20e6 * x) + 1);
                             
                             string netlist = string.Join('\n',
                             [
@@ -94,6 +98,18 @@ await Application.Create()
                                 try
                                 {
                                     await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+
+                                    var startTimer = new DispatcherTimer().IntervalMs(1000);
+                                    startTimer.OnTick(() =>
+                                    {
+                                        Console.WriteLine($"C# ticking");
+                                        clk.Value++;
+                                        values.Add(30.2f); // 新增點
+                                    });
+                                    startTimer.Start();
+                                    startTimer.Stop();
+                                    startTimer.Tick = null;
+                                    startTimer = null;
                                 }
                                 catch (Exception ex)
                                 {
