@@ -22,6 +22,7 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 
 // ObservableCollection — auto-updates when items are added/removed:
 var values = new ObservableCollection<ObservableValue<float>>();
+var series = new LineSeries<ObservableValue<float>> { Values = values };
 
 
 
@@ -45,7 +46,7 @@ await Application.Create()
                         Series =
                         [
                             new LineSeries<double>(2, 1, 3, 5, 3, 4, 6),
-                            new LineSeries<ObservableValue<float>> { Values = values }
+                            series
                         ],
                     }.Height(300),
                     new Button()
