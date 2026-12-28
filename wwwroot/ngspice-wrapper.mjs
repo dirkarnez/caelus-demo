@@ -282,16 +282,19 @@ export async function simulationOnNgspice(onLog) {
     // 6. Pure SPICE Netlist (NO leading newline, NO leading indentation)
     const netlist = [
         '* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + JS Feedback)',
-        '.param VREF=3.3',
-        'Vin ain 0 SIN(1.65 1.5 25k)',
-        'Vsmp smp 0 PULSE(0 3.3 0 10n 10n 400n 5u)',
-        'Vclk clk 0 PULSE(0 3.3 800n 10n 10n 490n 1u)',
-        'S1 ain sh smp 0 SW_MOD',
-        'Chold sh 0 10p',
+        '.param VREF=2',
+        'Vin ain 0 SIN(1 1 25MEG)',
+        'Vsample sample 0 PULSE(0 3.3 0 10n 10n 400n 5u)',
+
+        
+        'S1 ain sample_and_hold sample 0 SW_MOD',
+        'Chold sample_and_hold 0 10p',
+        
         '.model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)',
         'Vdac vdac 0 EXTERNAL',
-        'Bcomp comp 0 V = 1.65 * (1 + tanh(1000 * (V(sh) - V(vdac))))',
-        '.save v(smp) v(clk) v(comp) v(sh) v(vdac)',
+        'Bcomparator comparator 0 V = 1.65 * (1 + tanh(1000 * (V(sample_and_hold) - V(vdac))))',
+        
+        '.save v(sample) v(clk) v(comparator) v(sample_and_hold) v(vdac)',
         '.tran 25n 25u',
         '.end'
     ].join('\n');
