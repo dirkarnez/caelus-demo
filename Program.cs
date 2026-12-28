@@ -21,7 +21,7 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
 // ObservableCollection — auto-updates when items are added/removed:
-var values = new ObservableCollection<ObservableValue<float>>
+var values = new ObservableCollection<double>
 {
     new(10.5f),
     new(22.0f),
@@ -29,7 +29,7 @@ var values = new ObservableCollection<ObservableValue<float>>
 };
 
 // 2. 綁定至 MewCharts 的 LineSeries<T>
-var series = new LineSeries<ObservableValue<float>> 
+var series = new LineSeries<double> 
 { 
     Values = values 
 };
@@ -63,7 +63,7 @@ await Application.Create()
                         .OnClick(() => {
                             clicks.Value++;
                             
-                            values.Add(new ObservableValue<float>(30.2f)); // 新增點
+                            values.Add(30.2f); // 新增點
                             
                             string netlist = string.Join('\n',
                             [
