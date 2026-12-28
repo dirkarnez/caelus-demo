@@ -31,9 +31,9 @@ var values = new ObservableCollection<double>
 // 2. 綁定至 MewCharts 的 LineSeries<T>
 var series = new LineSeries<double> 
 { 
+    Name = "SAR ADC output",
     Values = values 
 };
-
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
@@ -54,7 +54,11 @@ await Application.Create()
                     {
                         Series =
                         [
-                            new LineSeries<double>(2, 1, 3, 5, 3, 4, 6),
+                            new LineSeries<double>
+                            {
+                                Name = "Input signal",
+                                Values = new double[] { 2, 1, 3, 5, 3, 4, 6 }
+                            };
                             series
                         ],
                     }.Height(300),
