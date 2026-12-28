@@ -16,6 +16,27 @@ MewVGBrowserBackend.Register();
 
 DispatcherTimer? simTimer = null;
 
+double freq = 20e6;
+double dt = 1e-9; // 1 ns step (1 GSa/s)
+
+var values = new ObservableCollection<double>
+{
+    10.5f,
+    22.0f,
+    15.8f
+};
+
+// 2. 綁定至 MewCharts 的 LineSeries<T>
+var series = new LineSeries<double> 
+{ 
+    Name = "SAR ADC output",
+    Values = values 
+};
+
+var buttonText = new ObservableValue<string>("Start");
+
+var clk = new ObservableValue<int>(0);
+
 var isRunning = new ObservableValue<bool>(false);
 isRunning.Changed += async () =>
 {
@@ -47,9 +68,7 @@ isRunning.Changed += async () =>
     }
 };
 
-var buttonText = new ObservableValue<string>("Start");
 
-var clk = new ObservableValue<int>(0);
 
 // await JSHost.ImportAsync("MyInterop", "../createNgspicengspice-wrapper.mjs");
 // Task<JSObject> a = JsInterop.CreateNgspice();
@@ -58,22 +77,7 @@ var clk = new ObservableValue<int>(0);
 await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
-double freq = 20e6;
-double dt = 1e-9; // 1 ns step (1 GSa/s)
 
-var values = new ObservableCollection<double>
-{
-    10.5f,
-    22.0f,
-    15.8f
-};
-
-// 2. 綁定至 MewCharts 的 LineSeries<T>
-var series = new LineSeries<double> 
-{ 
-    Name = "SAR ADC output",
-    Values = values 
-};
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
@@ -103,10 +107,10 @@ await Application.Create()
                         ],
                         LegendPosition = LegendPosition.Right
                     }.Height(300),
-                    new Button()
-                        .BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC")
-                        .OnClick(() => isRunning.Value = !isRunning.Value)
-                    )))
+                    new ToggleButton()
+                        .BindIsChecked(isRunning)
+                        .Content(new TextBlock()
+                            .BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC"))
     .RunAsync();
 
 /*
