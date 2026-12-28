@@ -3,8 +3,10 @@ using System.Runtime.InteropServices.JavaScript;
 using System.Collections.ObjectModel;
 
 using Aprillz.MewUI;
-using Aprillz.MewUI.Controls;
+using Aprillz.MewUI.Controls;=
 using Aprillz.MewUI.MewCharts.Views; // chart controls + series (CartesianChart, LineSeries<T>, ...)
+
+using LiveChartsCore.Measure;
 
 [assembly: SupportedOSPlatform("browser")]
 
