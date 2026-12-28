@@ -61,6 +61,7 @@ await Application.Create()
                             },
                             series
                         ],
+                        LegendPosition = LegendPosition.Right
                     }.Height(300),
                     new Button()
                         .Content("Click")
