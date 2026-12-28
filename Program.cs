@@ -58,7 +58,7 @@ await Application.Create()
                             {
                                 Name = "Input signal",
                                 Values = new double[] { 2, 1, 3, 5, 3, 4, 6 }
-                            };
+                            },
                             series
                         ],
                     }.Height(300),
