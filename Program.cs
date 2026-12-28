@@ -21,9 +21,18 @@ await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
 // ObservableCollection — auto-updates when items are added/removed:
-var values = new ObservableCollection<ObservableValue>();
-var series = new LineSeries<ObservableValue> { Values = values };
+var values = new ObservableCollection<ObservableValue<float>>
+{
+    new(10.5f),
+    new(22.0f),
+    new(15.8f)
+};
 
+// 2. 綁定至 MewCharts 的 LineSeries<T>
+var series = new LineSeries<ObservableValue<float>> 
+{ 
+    Values = values 
+};
 
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
@@ -53,9 +62,9 @@ await Application.Create()
                         .Content("Click")
                         .OnClick(() => {
                             clicks.Value++;
-
-                            values.Add(new ObservableValue(10.5f));  // chart updates automatically
-
+                            
+                            values.Add(new ObservableValue<float>(30.2f)); // 新增點
+                            
                             string netlist = string.Join('\n',
                             [
                                 "* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + C# Feedback)",
