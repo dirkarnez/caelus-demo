@@ -1,6 +1,6 @@
 import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff888e28e62dd18fd4892a9c0/ngspice.mjs";
 
-let ngspice = await createNgspice();
+globalThis.ngspice = await createNgspice();
 
 // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
 try {
@@ -19,7 +19,7 @@ try {
     // Ignore if FS is not exposed
 }
 
-function sendSpiceCommand(ngspice, cmd) {
+function sendSpiceCommand(cmd) {
     if (!ngspice) {
         return;
     }
@@ -30,10 +30,10 @@ function sendSpiceCommand(ngspice, cmd) {
 }
 
 export async function simulationOnNgspice(netlist, targetNode, onLog, onConversionComplete) {
-    sendSpiceCommand(ngspice, 'destroy all');
+    sendSpiceCommand('destroy all');
 
     // 2. Unload the current circuit before passing a new one via ngSpice_Circ
-    sendSpiceCommand(ngspice, 'remcirc');
+    sendSpiceCommand('remcirc');
 
 
     let vecMap = {};
@@ -189,5 +189,5 @@ const netlist = [
     }, 10);
 
 
-    sendSpiceCommand(ngspice, 'run');
+    sendSpiceCommand('run');
 }
