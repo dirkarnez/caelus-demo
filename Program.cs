@@ -81,11 +81,9 @@ isRunning.Changed += async () =>
 };
 
 
-await Task.WhenAll(
-    JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs"), 
-    JSHost.ImportAsync("VerilogInterop", "../sar-adc-digital-emscripten-prebuilt/sim_main.js")
-);
+await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 
+await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
@@ -174,6 +172,16 @@ partial class NgspiceInterop
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
     );
 }
+
+partial class VerilogInterop
+{
+    [SupportedOSPlatform("browser")]
+    [JSImport("simulationOnVerilog", "VerilogInterop")]
+    public static partial Task InitVerilog(
+        [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
+    );
+}
+
 
     // [SupportedOSPlatform("browser")]
     // [JSImport("initNgspice", "NgspiceInterop")]
