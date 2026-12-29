@@ -51,51 +51,48 @@ isRunning.Changed += async () =>
     {
          try
         {
-            double targetVoltageLevel = 1;
-
-
             await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
 
             if (!isRunning.Value) {
                 return;
             }
 
-            simTimer = new DispatcherTimer().IntervalMs(100);
+            simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
+                double targetVoltageLevel = 1;
+                
                 Console.WriteLine($"index.Value = {index.Value}, x = {Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1}");
-
             
-                    if (index.Value > 51)
-                    {
-                        isRunning.Value = false;
-                    }
-                    else
-                    {
-                        double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
+                if (index.Value > 50)
+                {
+                    isRunning.Value = false;
+                }
+                else
+                {
+                    double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
 
-                        NgspiceInterop.InitNgspice(@$"* ==========================================================
-    * Minimal Bcomparator
-    * ==========================================================
-    * 1. DC Input Voltage
-    Vin ain 0 {x}
+                    NgspiceInterop.InitNgspice(@$"* ==========================================================
+* Minimal Bcomparator
+* ==========================================================
+* 1. DC Input Voltage
+Vin ain 0 {x}
 
-    * 2. Comparator checking if Vin > 1.25V
-    Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
+* 2. Comparator checking if Vin > 1.25V
+Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
 
-    * 3. Save only the nodes you want, then run .op
-    .print v(ain) v({node})
-    .op
+* 3. Save only the nodes you want, then run .op
+.print v(ain) v({node})
+.op
 
-    .end
-    ", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
+.end
+", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
 
-                        inputSignalValues.Add(x);
-                        // adcValues.Add(x);
-                    }
+                    inputSignalValues.Add(x);
+                    // adcValues.Add(x);
+                }
 
-                    index.Value++;
-   
+                index.Value++;
             });
             simTimer.Start();
         }
