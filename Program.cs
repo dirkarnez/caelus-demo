@@ -81,25 +81,23 @@ isRunning.Changed += async () =>
 };
 
 
+await Task.WhenAll(
+    JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs"), 
+    JSHost.ImportAsync("VerilogInterop", "../sar-adc-digital-emscripten-prebuilt/sim_main.js")
+);
 
-// await JSHost.ImportAsync("MyInterop", "../createNgspicengspice-wrapper.mjs");
-// Task<JSObject> a = JsInterop.CreateNgspice();
-
-// var adcSimulator = new SarAdcSimulator();
-await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
 // _ = adcSimulator.RunAsync(); // Run asynchronously alongside the UI
 
 // RunAsync returns once the window is shown; the page's frame loop drives it from there.
 await Application.Create()
     .BuildMainWindow(() => new Window()
-        .Title("Naive SAR DAC")
         .Padding(16)
         .Content(
             new StackPanel()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text($"Caelus Demo (x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
+                        .Text($"Caelus Demo (Naive SAR DAC simulation, x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart

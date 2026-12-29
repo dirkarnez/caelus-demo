@@ -7,11 +7,12 @@ module sar_ctrl (
     output reg  [7:0] result,    // Final latched ADC digital output
     output reg        eoc        // End-of-Conversion flag
 );
-
+  /*
     reg [2:0] bit_idx; // Tracks which bit (7 down to 0) is being tested
     reg       busy;
 
     always @(posedge clk) begin
+  
         if (!rst_n) begin
             dac_out <= 8'b0;
             result  <= 8'b0;
@@ -41,5 +42,6 @@ module sar_ctrl (
                 bit_idx <= bit_idx - 1'b1;
             end
         end
-    end
+        
+    end*/
 endmodule

@@ -27,17 +27,12 @@ class alignas(VL_CACHE_LINE_BYTES) Vsar_ctrl___024root final {
     };
 
     // TRIVIALLY CONSTRUCTIBLE STATE
-    ::CData/*2:0*/ sar_ctrl__DOT__bit_idx;
-    ::CData/*0:0*/ sar_ctrl__DOT__busy;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__rst_n__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__start__0;
     ::CData/*0:0*/ __Vtrigprevexpr___TOP__comp_out__0;
-    ::CData/*0:0*/ __Vtrigprevexpr___TOP__clk__1;
     ::VlUnpacked<::QData/*63:0*/, 1> __VstlTriggered;
     ::VlUnpacked<::QData/*63:0*/, 2> __VicoTriggered;
-    ::VlUnpacked<::QData/*63:0*/, 1> __VactTriggered;
-    ::VlUnpacked<::QData/*63:0*/, 1> __VnbaTriggered;
 
     // INTERNAL VARIABLES
     Vsar_ctrl__Syms* vlSymsp;

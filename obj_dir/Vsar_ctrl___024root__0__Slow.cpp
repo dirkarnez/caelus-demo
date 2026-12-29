@@ -13,7 +13,6 @@ VL_ATTR_COLD void Vsar_ctrl___024root___eval_static(Vsar_ctrl___024root* vlSelf)
     vlSelfRef.__Vtrigprevexpr___TOP__rst_n__0 = vlSelfRef.__VprimaryPorts.rst_n;
     vlSelfRef.__Vtrigprevexpr___TOP__start__0 = vlSelfRef.__VprimaryPorts.start;
     vlSelfRef.__Vtrigprevexpr___TOP__comp_out__0 = vlSelfRef.__VprimaryPorts.comp_out;
-    vlSelfRef.__Vtrigprevexpr___TOP__clk__1 = vlSelfRef.__VprimaryPorts.clk;
 }
 
 VL_ATTR_COLD void Vsar_ctrl___024root___eval_initial(Vsar_ctrl___024root* vlSelf) {
@@ -66,28 +65,16 @@ VL_ATTR_COLD void Vsar_ctrl___024root___eval_dump_triggers__ico(Vsar_ctrl___024r
 #endif
 }
 
-#ifdef VL_DEBUG
-VL_ATTR_COLD void Vsar_ctrl___024root___dump_triggers__act(const ::VlUnpacked<::QData/*63:0*/, 1> &triggers, const ::std::string &tag);
-#endif  // VL_DEBUG
-
 VL_ATTR_COLD void Vsar_ctrl___024root___eval_dump_triggers__act(Vsar_ctrl___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vsar_ctrl___024root___eval_dump_triggers__act\n"); );
     Vsar_ctrl__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-#ifdef VL_DEBUG
-    Vsar_ctrl___024root___dump_triggers__act(vlSelfRef.__VactTriggered, "act"s);
-#endif
 }
 
 VL_ATTR_COLD void Vsar_ctrl___024root___eval_dump_triggers__nba(Vsar_ctrl___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vsar_ctrl___024root___eval_dump_triggers__nba\n"); );
     Vsar_ctrl__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
-    // Body
-#ifdef VL_DEBUG
-    Vsar_ctrl___024root___dump_triggers__act(vlSelfRef.__VnbaTriggered, "nba"s);
-#endif
 }
 
 VL_ATTR_COLD void Vsar_ctrl___024root___eval_dump_triggers__obs(Vsar_ctrl___024root* vlSelf) {
@@ -165,21 +152,6 @@ VL_ATTR_COLD void Vsar_ctrl___024root___dump_triggers__ico(const ::VlUnpacked<::
 }
 #endif  // VL_DEBUG
 
-bool Vsar_ctrl___024root___trigger_anySet__act(const ::VlUnpacked<::QData/*63:0*/, 1> &in);
-
-#ifdef VL_DEBUG
-VL_ATTR_COLD void Vsar_ctrl___024root___dump_triggers__act(const ::VlUnpacked<::QData/*63:0*/, 1> &triggers, const ::std::string &tag) {
-    VL_DEBUG_IF(VL_DBG_MSGF("+    Vsar_ctrl___024root___dump_triggers__act\n"); );
-    // Body
-    if ((1U & (~ (::IData)(Vsar_ctrl___024root___trigger_anySet__act(triggers))))) {
-        VL_DBG_MSGS("         No '" + tag + "' region triggers active\n");
-    }
-    if ((1U & (::IData)(triggers[0U]))) {
-        VL_DBG_MSGS("         '" + tag + "' region trigger index 0 is active: @(posedge clk)\n");
-    }
-}
-#endif  // VL_DEBUG
-
 VL_ATTR_COLD void Vsar_ctrl___024root___ctor_var_reset(Vsar_ctrl___024root* vlSelf) {
     VL_DEBUG_IF(VL_DBG_MSGF("+    Vsar_ctrl___024root___ctor_var_reset\n"); );
     Vsar_ctrl__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
@@ -193,8 +165,6 @@ VL_ATTR_COLD void Vsar_ctrl___024root___ctor_var_reset(Vsar_ctrl___024root* vlSe
     vlSelf->__VprimaryPorts.dac_out = VL_SCOPED_RAND_RESET_I(8, __VscopeHash, 12421210923126852229ull);
     vlSelf->__VprimaryPorts.result = VL_SCOPED_RAND_RESET_I(8, __VscopeHash, 16664408842984530663ull);
     vlSelf->__VprimaryPorts.eoc = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16348098840470589605ull);
-    vlSelf->sar_ctrl__DOT__bit_idx = VL_SCOPED_RAND_RESET_I(3, __VscopeHash, 17314851600156123330ull);
-    vlSelf->sar_ctrl__DOT__busy = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 4334170160328223398ull);
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;
@@ -203,9 +173,4 @@ VL_ATTR_COLD void Vsar_ctrl___024root___ctor_var_reset(Vsar_ctrl___024root* vlSe
     vlSelf->__Vtrigprevexpr___TOP__rst_n__0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__start__0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__comp_out__0 = 0;
-    vlSelf->__VactTriggered[0] = 0;
-    VL_UNPACKED_FILL(vlSelf->__VactTriggered.data(), sizeof(vlSelf->__VactTriggered[0]), 1);
-    vlSelf->__Vtrigprevexpr___TOP__clk__1 = 0;
-    vlSelf->__VnbaTriggered[0] = 0;
-    VL_UNPACKED_FILL(vlSelf->__VnbaTriggered.data(), sizeof(vlSelf->__VnbaTriggered[0]), 1);
 }

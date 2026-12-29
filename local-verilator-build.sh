@@ -25,10 +25,13 @@ em++ -O3 -std=c++17 \
   sim_main.cpp \
   $VERILATOR_ROOT/include/verilated.cpp \
   $VERILATOR_ROOT/include/verilated_threads.cpp \
-  ./obj_dir/Vadder*.cpp \
+  ./obj_dir/Vsar_ctrl*.cpp \
   --js-library lib_stubs.js \
   --no-entry \
+  -sMODULARIZE \
+  -sEXPORT_ES6 \
+  -sEXPORT_NAME=createDigitalBackend \
   -sINITIAL_MEMORY=16MB \
   -sSTACK_SIZE=1MB \
   -sALLOW_MEMORY_GROWTH=1 \
-  -o sim_main.js
+  -o ./wwwroot/sar-adc-digital-emscripten-prebuilt/sim_main.js
