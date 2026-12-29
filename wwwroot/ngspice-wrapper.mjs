@@ -14,6 +14,8 @@ function sendSpiceCommand(ngspice, cmd) {
 
 export async function simulationOnNgspice(netlist, targetNode, onLog, onConversionComplete) {
     if (!ngspice) {
+        ngspice = await createNgspice();
+        
         // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
         try {
             ngspice.FS.mkdirTree('/usr/local/share/ngspice/scripts');
@@ -30,7 +32,7 @@ export async function simulationOnNgspice(netlist, targetNode, onLog, onConversi
         } catch (e) {
             // Ignore if FS is not exposed
         }
-        ngspice = await createNgspice();
+
     } else {
         sendSpiceCommand(ngspice, 'destroy all');
 

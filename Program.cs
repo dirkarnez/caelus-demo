@@ -20,8 +20,8 @@ double inputFreqMHz = 20;
 double samplingFreqMHz = 100;
 // double dt = 1e-9; // 1 ns step (1 GSa/s)
 
-readonly string node = "node_comparator";
-readonly SAR_ADC_RESOLUTION = 4;
+string node = "node_comparator";
+int SAR_ADC_RESOLUTION = 4;
 
 var inputSignalValues = new ObservableCollection<double>();
 var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
