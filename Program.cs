@@ -60,8 +60,16 @@ isRunning.Changed += async () =>
             simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
+
+                /*
+                1. clk
+                2. get dac code
+                3. c# calculate voltage level
+                4. ngspice gives true or false
+                5. 
+                */
                 double targetVoltageLevel = 1;
-                
+
                 if (index.Value > 50)
                 {
                     isRunning.Value = false;
