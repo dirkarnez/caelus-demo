@@ -119,7 +119,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text($"Caelus Demo\n(Naive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation, x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
+                        .Text($"Caelus Demo\nNaive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation\n(x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart
