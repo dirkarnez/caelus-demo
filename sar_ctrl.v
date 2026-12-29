@@ -50,7 +50,7 @@ endmodule
 
 /*
 module adc(Clk, Comp, Start, Sample, Done, Result);
-   parameter		     Bits=6;
+   parameter		     Bits=4;
 
    input wire                Clk, Comp, Start;
    output reg		     Sample, Done;

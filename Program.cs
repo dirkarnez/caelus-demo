@@ -41,10 +41,10 @@ isRunning.Changed += async () =>
         simTimer?.Stop();
         simTimer = null;
 
-        inputSignalValues.Clear();
-        adcValues.Clear();
+        // inputSignalValues.Clear();
+        // adcValues.Clear();
 
-        index.Value = 0;
+        // index.Value = 0;
         return;
     }
     else
@@ -61,9 +61,7 @@ isRunning.Changed += async () =>
             simTimer.OnTick(() =>
             {
                 double targetVoltageLevel = 1;
-
-                Console.WriteLine($"index.Value = {index.Value}, x = {Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1}");
-            
+                
                 if (index.Value > 50)
                 {
                     isRunning.Value = false;
@@ -72,19 +70,11 @@ isRunning.Changed += async () =>
                 {
                     double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
 
-                    NgspiceInterop.InitNgspice(@$"* ==========================================================
-* Minimal Bcomparator
-* ==========================================================
-* 1. DC Input Voltage
+                    NgspiceInterop.Run(@$"* Voltage comparison
 Vin ain 0 {x}
-
-* 2. Comparator checking if Vin > 1.25V
 Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
-
-* 3. Save only the nodes you want, then run .op
 .print v(ain) v({node})
 .op
-
 .end
 ", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
 
@@ -136,7 +126,7 @@ partial class NgspiceInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
-    public static partial void InitNgspice(
+    public static partial void Run(
         string netlist,
         string targetNode,
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog,
