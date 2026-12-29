@@ -63,8 +63,6 @@ isRunning.Changed += async () =>
             simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
-                index.Value++;
-
                 Console.WriteLine(index.Value);
 
                 Task.Run(async () => {
@@ -96,6 +94,8 @@ isRunning.Changed += async () =>
                         // adcValues.Add(x);
                     }
                 });
+
+                index.Value++;
             });
             simTimer.Start();
         }
