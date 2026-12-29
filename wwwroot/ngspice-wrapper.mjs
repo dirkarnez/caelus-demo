@@ -314,14 +314,16 @@ export async function simulationOnNgspice(onLog, onConversionComplete) {
     );
 
     /*
-    20Mhz = 50ns per period  
+    20MHz = 50ns per period
     y = sin(2*pi*20*10^6 * x) + 1
 
-    sin(2*pi*20*10^6 * (1*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (1e-8)) + 1 = 1.9510565162951536
-    sin(2*pi*20*10^6 * (2*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (2e-8)) + 1 = 1.5877852522924734
-    sin(2*pi*20*10^6 * (3*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (3e-8)) + 1 = 0.412214747707527
-    sin(2*pi*20*10^6 * (4*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (4e-8)) + 1 = 0.04894348370484636
-    sin(2*pi*20*10^6 * (5*10^-8)) + 1 = Math.sin(2*Math.PI*20e6 * (5e-8)) + 1 = 0.9999999999999998
+    100MHz = 10ns per sample
+
+    sin(2*pi*20*10^6 * (2*10^-8)) + 1 = Math.sin(2 * Math.PI * 20e6 * (2e-8)) + 1 = 1.5877852522924734
+    sin(2*pi*20*10^6 * (1*10^-8)) + 1 = Math.sin(2 * Math.PI * 20e6 * (1e-8)) + 1 = 1.9510565162951536
+    sin(2*pi*20*10^6 * (3*10^-8)) + 1 = Math.sin(2 * Math.PI * 20e6 * (3e-8)) + 1 = 0.412214747707527
+    sin(2*pi*20*10^6 * (4*10^-8)) + 1 = Math.sin(2 * Math.PI * 20e6 * (4e-8)) + 1 = 0.04894348370484636
+    sin(2*pi*20*10^6 * (5*10^-8)) + 1 = Math.sin(2 * Math.PI * 20e6 * (5e-8)) + 1 = 0.9999999999999998
     */
 
 
