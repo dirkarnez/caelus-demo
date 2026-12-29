@@ -1,5 +1,6 @@
 [caelus-demo](https://dirkarnez.github.io/caelus-demo)
 ======================================================
+4bit SAR ADC
 ```
 dotnet workload install wasm-tools
 dotnet workload install wasm-tools-net10
