@@ -61,7 +61,7 @@ isRunning.Changed += async () =>
             simTimer.OnTick(() =>
             {
                 double targetVoltageLevel = 1;
-                
+
                 Console.WriteLine($"index.Value = {index.Value}, x = {Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1}");
             
                 if (index.Value > 50)
@@ -134,60 +134,6 @@ await Application.Create()
         ))
     .RunAsync();
 
-/*
-                    new Button()
-                        .Content("Start")
-                        .OnClick(() => {
-
-
-
-                            
-                            string netlist = string.Join('\n',
-                            [
-                                "* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + C# Feedback)",
-                                ".param VREF=3.3",
-                                "Vin ain 0 SIN(1.65 1.5 25k)",
-                                "Vsmp smp 0 PULSE(0 3.3 0 10n 10n 400n 5u)",
-                                "Vclk clk 0 PULSE(0 3.3 800n 10n 10n 490n 1u)",
-                                "S1 ain sh smp 0 SW_MOD",
-                                "Chold sh 0 10p",
-                                ".model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)",
-                                "Vdac vdac 0 EXTERNAL",
-                                "Bcomp comp 0 V = 1.65 * (1 + tanh(1000 * (V(sh) - V(vdac))))",
-                                ".save v(smp) v(clk) v(comp) v(sh) v(vdac)",
-                                ".tran 25n 25u",
-                                ".end"
-                            ]);
-
-                            Task.Run(async () =>
-                            {
-                                try
-                                {
-                                    await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
-
-                                    var startTimer = new DispatcherTimer().IntervalMs(1000);
-                                    startTimer.OnTick(() =>
-                                    {
-                                        Console.WriteLine($"C# ticking");
-                                        clk.Value++;
-                                        values.Add(30.2f); // 新增點
-                                    });
-                                    startTimer.Start();
-                                    startTimer.Stop();
-                                    startTimer = null;
-                                }
-                                catch (Exception ex)
-                                {
-                                    // Always log or handle exceptions here!
-                                    Console.WriteLine($"Background task failed: {ex.Message}");
-                                }
-                            });
-                            // .GetAwaiter().GetResult();
-                        })
-                        
-*/
-
-
 partial class NgspiceInterop
 {
     [SupportedOSPlatform("browser")]
@@ -204,24 +150,7 @@ partial class VerilogInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnVerilog", "VerilogInterop")]
-    public static partial Task InitVerilog(
+    public static partial void InitVerilog(
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
     );
 }
-
-
-    // [SupportedOSPlatform("browser")]
-    // [JSImport("initNgspice", "NgspiceInterop")]
-    // public static partial Task InitNgspice(
-    //     [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog,
-    //     [JSMarshalAs<JSType.Function<JSType.Number, JSType.Number>>] Func<double, double> onGetDacVoltage,
-    //     [JSMarshalAs<JSType.Function<JSType.Number, JSType.Number, JSType.Number, JSType.Number, JSType.Number>>] Action<double, double, double, double, double> onTimestep
-    // );
-
-    // [SupportedOSPlatform("browser")]
-    // [JSImport("loadCircuit", "NgspiceInterop")]
-    // public static partial int LoadCircuit(string netlist);
-
-//     [SupportedOSPlatform("browser")]
-//     [JSImport("sendCommand", "NgspiceInterop")]
-//     public static partial void SendCommand(string cmd);
