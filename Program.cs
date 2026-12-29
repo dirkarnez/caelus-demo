@@ -25,10 +25,24 @@ string node = "node_comparator";
 int SAR_ADC_RESOLUTION = 4;
 
 var inputSignalValues = new ObservableCollection<double>();
-var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
+var inputSignalValuesSeries = new LineSeries<double> { 
+    Name = "Input signal", 
+    Values = inputSignalValues,
+        // Displays the X value on the tooltip header/line
+    XToolTipLabelFormatter = point => $"X: {point.Coordinate.SecondaryValue}",
+    // Displays the Y value
+    YToolTipLabelFormatter = point => $"Y: {point.Coordinate.PrimaryValue}"
+};
 
 var adcValues = new ObservableCollection<double>();
-var adcValuesSeries = new LineSeries<double> { Name = "SAR ADC output", Values = adcValues };
+var adcValuesSeries = new LineSeries<double> { 
+    Name = "SAR ADC output", 
+    Values = adcValues,
+    // Displays the X value on the tooltip header/line
+    XToolTipLabelFormatter = point => $"X: {point.Coordinate.SecondaryValue}",
+    // Displays the Y value
+    YToolTipLabelFormatter = point => $"Y: {point.Coordinate.PrimaryValue}"
+};
 
 var buttonText = new ObservableValue<string>("Start");
 
@@ -130,7 +144,7 @@ await Application.Create()
                             }
                         ],
                         LegendPosition = LegendPosition.Right
-                    }.Height(1000),
+                    }.Height(500),
                     new ToggleButton()
                         .BindIsChecked(isRunning)
                         .Content(new TextBlock().BindText(isRunning, running => running ? "Stop and reset" : "Start the ADC until t = 50ns"))
