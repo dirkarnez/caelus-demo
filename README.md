@@ -11,7 +11,8 @@ dotnet add package Aprillz.MewUI.Backend.MewVG.Browser
 (Optional) dotnet add package Aprillz.MewUI.MewCharts
 dotnet new mewui-browser
 # <WasmBuildNative>true</WasmBuildNative> in .csproj
-dotnet run
+dotnet run 
+dotnet watch
 dotnet clean && dotnet build && dotnet publish -c Release
 dotnet tool install -g dotnet-serve
 dotnet clean && dotnet build && dotnet publish -c Release && dotnet serve -d bin/Release/net10.0/publish/wwwroot -p 5123
