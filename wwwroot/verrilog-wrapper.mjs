@@ -6,4 +6,6 @@ export async function simulationOnVerilog(onLog) {
     if (!ngspice) {
         verilog = await createDigitalBackend();
     }
+
+    console.log(`Verilog init`);
 }
