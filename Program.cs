@@ -65,7 +65,7 @@ isRunning.Changed += async () =>
             {
                 index.Value++;
 
-                Console.log(index.Value);
+                Console.WriteLine(index.Value);
 
                 Task.Run(async () => {
                     if (index.Value >= 50)
