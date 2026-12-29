@@ -49,6 +49,7 @@ isRunning.Changed += async () =>
          try
         {
             await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+            await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
             
             if (!isRunning.Value) {
                 return;
