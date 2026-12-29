@@ -20,7 +20,8 @@ double inputFreqMHz = 20;
 double samplingFreqMHz = 100;
 // double dt = 1e-9; // 1 ns step (1 GSa/s)
 
-string node = "node_comparator";
+readonly string node = "node_comparator";
+readonly SAR_ADC_RESOLUTION = 4;
 
 var inputSignalValues = new ObservableCollection<double>();
 var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
@@ -114,7 +115,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text($"Caelus Demo (Naive SAR DAC simulation, x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
+                        .Text($"Caelus Demo\n(Naive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation, x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart

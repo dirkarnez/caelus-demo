@@ -38,6 +38,8 @@ export async function simulationOnNgspice(netlist, targetNode, onLog, onConversi
         sendSpiceCommand(ngspice, 'remcirc');
     }
 
+    let vecMap = {};
+
     // 1. SendChar: Forward SPICE errors
     const sendChar = ngspice.addFunction((strPtr, id, userData) => {
         // console.log(ngspice.UTF8ToString(strPtr));
@@ -105,7 +107,7 @@ export async function simulationOnNgspice(netlist, targetNode, onLog, onConversi
         };
         
         onConversionComplete(getVal(targetNode));
-        
+
         return 0;
     }, 'iiiii');
 
