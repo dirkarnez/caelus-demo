@@ -142,7 +142,7 @@ function sendSpiceCommand(ngspice, cmd) {
     ngspice._free(ptr);
 }
 
-export async function simulationOnNgspice(onLog, onConversionComplete) {
+export async function simulationOnNgspice(netlist, onLog, onConversionComplete) {
     if (!ngspice) {
         // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
         try {
@@ -326,24 +326,6 @@ export async function simulationOnNgspice(onLog, onConversionComplete) {
 
 
     // 6. Pure SPICE Netlist (NO leading newline, NO leading indentation)
-    const netlist = [
-        '* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + JS Feedback)',
-        '.param VREF=2',
-        'Vin ain 0 SIN(1 1 25MEG)', /*  defines a 25 MHz sine wave voltage source that oscillates between 0 V and 2 V. */
-        
-        'S1 ain sample_and_hold sample 0 SW_MOD',
-        'Chold sample_and_hold 0 10p',
-        
-        '.model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)',
-        'Vdac vdac 0 EXTERNAL',
-        'Bcomparator comparator 0 V = 1.65 * (1 + tanh(1000 * (V(sample_and_hold) - V(vdac))))',
-        
-        '.save v(sample) v(clk) v(comparator) v(sample_and_hold) v(vdac)',
-        '.tran 25n 25u',
-        '.end'
-    ].join('\n');
-
-
     /*
 
 const netlist = [

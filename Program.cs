@@ -48,7 +48,21 @@ isRunning.Changed += async () =>
     {
          try
         {
-            await NgspiceInterop.InitNgspice(msg => Console.WriteLine($"c#: {msg}"));
+            await NgspiceInterop.InitNgspice(@$"* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + JS Feedback)
+.param VREF=2,
+Vin ain 0 SIN(1 1 {inputFreqMHz}MEG)
+
+S1 ain sample_and_hold sample 0 SW_MOD
+Chold sample_and_hold 0 10p
+
+.model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)
+Vdac vdac 0 EXTERNAL
+Bcomparator comparator 0 V = 1.65 * (1 + tanh(1000 * (V(sample_and_hold) - V(vdac))))
+
+.save v(sample) v(clk) v(comparator) v(sample_and_hold) v(vdac)
+.tran 25n 25u
+.end
+", msg => Console.WriteLine($"c#: {msg}"));
             await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
             
             if (!isRunning.Value) {
@@ -170,6 +184,7 @@ partial class NgspiceInterop
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
     public static partial Task InitNgspice(
+        string netlist,
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
     );
 }
