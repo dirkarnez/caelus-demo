@@ -93,9 +93,9 @@ isRunning.Changed += async () =>
                         inputSignalValues.Add(x);
                         // adcValues.Add(x);
                     }
-                });
 
-                index.Value++;
+                    index.Value++;
+                });
             });
             simTimer.Start();
         }
