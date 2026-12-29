@@ -51,7 +51,7 @@ isRunning.Changed += async () =>
     {
          try
         {
-            await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
+            VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
 
             if (!isRunning.Value) {
                 return;
