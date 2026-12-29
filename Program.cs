@@ -20,6 +20,8 @@ double inputFreqMHz = 20;
 double samplingFreqMHz = 100;
 // double dt = 1e-9; // 1 ns step (1 GSa/s)
 
+string node = "node_comparator";
+
 var inputSignalValues = new ObservableCollection<double>();
 var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
 
@@ -48,6 +50,8 @@ isRunning.Changed += async () =>
     {
          try
         {
+            double targetVoltageLevel = 1;
+
             await NgspiceInterop.InitNgspice(@$"* ==========================================================
 * Minimal Bcomparator
 * ==========================================================
@@ -55,16 +59,16 @@ isRunning.Changed += async () =>
 Vin ain 0 1.5
 
 * 2. Comparator checking if Vin > 1.25V
-Bcomparator node_comparator 0 v = (v(ain) > 1.25) ? 1 : 0
+Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
 
 * 3. Save only the nodes you want, then run .op
-.print v(ain) v(node_comparator)
+.print v(ain) v({node})
 .op
 
 .end
-", msg => Console.WriteLine($"c#: {msg}"));
+", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
             await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
-            
+
             if (!isRunning.Value) {
                 return;
             }
@@ -185,7 +189,9 @@ partial class NgspiceInterop
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
     public static partial Task InitNgspice(
         string netlist,
-        [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
+        string targetNode,
+        [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog,
+        [JSMarshalAs<JSType.Function<JSType.Number>>] Action<double> onConversionComplete
     );
 }
 
