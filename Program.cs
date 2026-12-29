@@ -53,21 +53,7 @@ isRunning.Changed += async () =>
         {
             double targetVoltageLevel = 1;
 
-            await NgspiceInterop.InitNgspice(@$"* ==========================================================
-* Minimal Bcomparator
-* ==========================================================
-* 1. DC Input Voltage
-Vin ain 0 1.5
 
-* 2. Comparator checking if Vin > 1.25V
-Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
-
-* 3. Save only the nodes you want, then run .op
-.print v(ain) v({node})
-.op
-
-.end
-", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
             await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
 
             if (!isRunning.Value) {
@@ -79,16 +65,37 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
             {
                 index.Value++;
 
-                if (index.Value >= 50)
-                {
-                    isRunning.Value = false;
-                }
-                else
-                {
-                    double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
-                    inputSignalValues.Add(x);
-                    // adcValues.Add(x);
-                }
+                Console.log(index.Value);
+
+                Task.Run(async () => {
+                    if (index.Value >= 50)
+                    {
+                        isRunning.Value = false;
+                    }
+                    else
+                    {
+                        double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
+
+                        await NgspiceInterop.InitNgspice(@$"* ==========================================================
+    * Minimal Bcomparator
+    * ==========================================================
+    * 1. DC Input Voltage
+    Vin ain 0 {x}
+
+    * 2. Comparator checking if Vin > 1.25V
+    Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
+
+    * 3. Save only the nodes you want, then run .op
+    .print v(ain) v({node})
+    .op
+
+    .end
+    ", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltage => Console.WriteLine($"ngspice: digitalVoltage: {digitalVoltage}"));
+
+                        inputSignalValues.Add(x);
+                        // adcValues.Add(x);
+                    }
+                });
             });
             simTimer.Start();
         }
