@@ -60,7 +60,7 @@ isRunning.Changed += async () =>
                 return;
             }
 
-            simTimer = new DispatcherTimer().IntervalMs(50);
+            simTimer = new DispatcherTimer().IntervalMs(100);
             simTimer.OnTick(() =>
             {
                 Console.WriteLine($"index.Value = {index.Value}, x = {Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1}");
