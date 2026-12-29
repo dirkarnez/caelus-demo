@@ -3,6 +3,10 @@
         "github.vscode-github-actions",
         "ms-dotnettools.csdevkit",
         "ms-dotnettools.csharp",
-        "ritwickdey.liveserver"
+        "ritwickdey.liveserver",
+        "ms-vscode.cpp-devtools",
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-themes",
+        "ms-vscode.cpptools-extension-pack"
     ]
 }

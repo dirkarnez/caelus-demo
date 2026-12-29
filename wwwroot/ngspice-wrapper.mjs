@@ -2,7 +2,8 @@ import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff88
 
 
 
-// let ngspice = null;
+let ngspice = null;
+
 // let vecMap = {};
 
 // export async function initNgspice() {
@@ -133,23 +134,40 @@ export function setSampleVoltage(voltage) {
     currentSampleVoltage = voltage;
 }
 
+function sendSpiceCommand(ngspice, cmd) {
+    if (!ngspice) {
+        return;
+    }
+
+    const ptr = ngspice.stringToNewUTF8(cmd);
+    ngspice._ngSpice_Command(ptr);
+    ngspice._free(ptr);
+}
+
 export async function simulationOnNgspice(onLog, onConversionComplete) {
-    const ngspice = await createNgspice();
-    // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
-    try {
-        ngspice.FS.mkdirTree('/usr/local/share/ngspice/scripts');
-        ngspice.FS.writeFile('/usr/local/share/ngspice/scripts/spinit', '* empty spinit\n');
+    if (!ngspice) {
+        // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
+        try {
+            ngspice.FS.mkdirTree('/usr/local/share/ngspice/scripts');
+            ngspice.FS.writeFile('/usr/local/share/ngspice/scripts/spinit', '* empty spinit\n');
 
-        ngspice.FS.mkdirTree('/share/ngspice/scripts');
-        ngspice.FS.writeFile('/share/ngspice/scripts/spinit', '* empty spinit\n');
+            ngspice.FS.mkdirTree('/share/ngspice/scripts');
+            ngspice.FS.writeFile('/share/ngspice/scripts/spinit', '* empty spinit\n');
 
-        ngspice.FS.mkdirTree('/proc');
-        ngspice.FS.writeFile(
-            '/proc/meminfo',
-            'MemTotal:       2097152 kB\nMemFree:        1048576 kB\nMemAvailable:   1048576 kB\n'
-        );
-    } catch (e) {
-        // Ignore if FS is not exposed
+            ngspice.FS.mkdirTree('/proc');
+            ngspice.FS.writeFile(
+                '/proc/meminfo',
+                'MemTotal:       2097152 kB\nMemFree:        1048576 kB\nMemAvailable:   1048576 kB\n'
+            );
+        } catch (e) {
+            // Ignore if FS is not exposed
+        }
+        ngspice = await createNgspice();
+    } else {
+        sendSpiceCommand(ngspice, 'destroy all');
+
+        // 2. Unload the current circuit before passing a new one via ngSpice_Circ
+        sendSpiceCommand(ngspice, 'remcirc');
     }
 
     // --- SAR ADC State Machine (Runs in JS) ---
@@ -362,13 +380,6 @@ const netlist = [
 
     linePtrs.forEach((p) => ngspice._free(p));
     ngspice._free(ptrArray);
-
-    function sendSpiceCommand(ngspice, cmd) {
-        const ptr = ngspice.stringToNewUTF8(cmd);
-        ngspice._ngSpice_Command(ptr);
-        ngspice._free(ptr);
-    }
-
 
     // Non-blocking poll loop (replaces std::this_thread::sleep_for)
     const pollInterval = setInterval(() => {

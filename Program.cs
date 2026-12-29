@@ -16,8 +16,9 @@ MewVGBrowserBackend.Register();
 
 DispatcherTimer? simTimer = null;
 
-double freq = 20e6;
-double dt = 1e-9; // 1 ns step (1 GSa/s)
+double inputFreqMHz = 20;
+double samplingFreqMHz = 100;
+// double dt = 1e-9; // 1 ns step (1 GSa/s)
 
 var inputSignalValues = new ObservableCollection<double>();
 var inputSignalValuesSeries = new LineSeries<double> { Name = "Input signal", Values = inputSignalValues };
@@ -53,7 +54,7 @@ isRunning.Changed += async () =>
                 return;
             }
 
-            simTimer = new DispatcherTimer().IntervalMs(500);
+            simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
                 index.Value++;
@@ -64,7 +65,7 @@ isRunning.Changed += async () =>
                 }
                 else
                 {
-                    double x = Math.Sin(2 * Math.PI * 20e6 * (index.Value * 1e-9)) + 1;
+                    double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
                     // adcValues.Add(x);
                 }
@@ -77,8 +78,6 @@ isRunning.Changed += async () =>
             isRunning.Value = false;
         }
     }
-
-
 };
 
 
@@ -100,7 +99,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text("Caelus Demo (x-axis: nanoseconds, y-axis: voltage)")
+                        .Text($"Caelus Demo (x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart
@@ -116,11 +115,6 @@ await Application.Create()
     .RunAsync();
 
 /*
-adcValues
-adcValuesSeries
-
-
-
                     new Button()
                         .Content("Start")
                         .OnClick(() => {
