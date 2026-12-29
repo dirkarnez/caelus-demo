@@ -1,4 +1,6 @@
-x
+import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff888e28e62dd18fd4892a9c0/ngspice.mjs";
+
+let ngspice = null;
 
 // let vecMap = {};
 
