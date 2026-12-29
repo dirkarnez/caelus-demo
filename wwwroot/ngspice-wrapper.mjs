@@ -1,6 +1,23 @@
 import createNgspice from "./libngspice-emscripten-prebuilt-c5314f2386530dcdff888e28e62dd18fd4892a9c0/ngspice.mjs";
 
-let ngspice = null;
+let ngspice = await createNgspice();
+
+// Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
+try {
+    ngspice.FS.mkdirTree('/usr/local/share/ngspice/scripts');
+    ngspice.FS.writeFile('/usr/local/share/ngspice/scripts/spinit', '* empty spinit\n');
+
+    ngspice.FS.mkdirTree('/share/ngspice/scripts');
+    ngspice.FS.writeFile('/share/ngspice/scripts/spinit', '* empty spinit\n');
+
+    ngspice.FS.mkdirTree('/proc');
+    ngspice.FS.writeFile(
+        '/proc/meminfo',
+        'MemTotal:       2097152 kB\nMemFree:        1048576 kB\nMemAvailable:   1048576 kB\n'
+    );
+} catch (e) {
+    // Ignore if FS is not exposed
+}
 
 function sendSpiceCommand(ngspice, cmd) {
     if (!ngspice) {
@@ -13,32 +30,11 @@ function sendSpiceCommand(ngspice, cmd) {
 }
 
 export async function simulationOnNgspice(netlist, targetNode, onLog, onConversionComplete) {
-    if (!ngspice) {
-        ngspice = await createNgspice();
-        
-        // Create the default search paths in Emscripten's virtual FS before _ngSpice_Init
-        try {
-            ngspice.FS.mkdirTree('/usr/local/share/ngspice/scripts');
-            ngspice.FS.writeFile('/usr/local/share/ngspice/scripts/spinit', '* empty spinit\n');
+    sendSpiceCommand(ngspice, 'destroy all');
 
-            ngspice.FS.mkdirTree('/share/ngspice/scripts');
-            ngspice.FS.writeFile('/share/ngspice/scripts/spinit', '* empty spinit\n');
+    // 2. Unload the current circuit before passing a new one via ngSpice_Circ
+    sendSpiceCommand(ngspice, 'remcirc');
 
-            ngspice.FS.mkdirTree('/proc');
-            ngspice.FS.writeFile(
-                '/proc/meminfo',
-                'MemTotal:       2097152 kB\nMemFree:        1048576 kB\nMemAvailable:   1048576 kB\n'
-            );
-        } catch (e) {
-            // Ignore if FS is not exposed
-        }
-
-    } else {
-        sendSpiceCommand(ngspice, 'destroy all');
-
-        // 2. Unload the current circuit before passing a new one via ngSpice_Circ
-        sendSpiceCommand(ngspice, 'remcirc');
-    }
 
     let vecMap = {};
 
