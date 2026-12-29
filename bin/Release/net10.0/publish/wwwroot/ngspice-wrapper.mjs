@@ -29,7 +29,7 @@ function sendSpiceCommand(cmd) {
     ngspice._free(ptr);
 }
 
-export async function simulationOnNgspice(netlist, targetNode, onLog, onConversionComplete) {
+export function simulationOnNgspice(netlist, targetNode, onLog, onConversionComplete) {
     sendSpiceCommand('destroy all');
 
     // 2. Unload the current circuit before passing a new one via ngSpice_Circ

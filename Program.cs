@@ -65,7 +65,7 @@ isRunning.Changed += async () =>
             {
                 Console.WriteLine($"index.Value = {index.Value}, x = {Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1}");
 
-                Task.Run(async () => {
+            
                     if (index.Value > 51)
                     {
                         isRunning.Value = false;
@@ -74,7 +74,7 @@ isRunning.Changed += async () =>
                     {
                         double x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
 
-                        await NgspiceInterop.InitNgspice(@$"* ==========================================================
+                        NgspiceInterop.InitNgspice(@$"* ==========================================================
     * Minimal Bcomparator
     * ==========================================================
     * 1. DC Input Voltage
@@ -95,7 +95,7 @@ isRunning.Changed += async () =>
                     }
 
                     index.Value++;
-                });
+   
             });
             simTimer.Start();
         }
@@ -195,7 +195,7 @@ partial class NgspiceInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
-    public static partial Task InitNgspice(
+    public static partial void InitNgspice(
         string netlist,
         string targetNode,
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog,
