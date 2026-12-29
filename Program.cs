@@ -17,7 +17,7 @@ MewVGBrowserBackend.Register();
 DispatcherTimer? simTimer = null;
 
 double inputFreqMHz = 20;
-double samplingFreqMHz = 100;
+double samplingFreqMHz = 1000;
 // double dt = 1e-9; // 1 ns step (1 GSa/s)
 
 string node = "node_comparator";
@@ -115,7 +115,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text($"Caelus Demo\nNaive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation\n(x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
+                        .Text($"Caelus Demo\nNaive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation\n(x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, clk={(1/1000e6)/1e-9}ns, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart
