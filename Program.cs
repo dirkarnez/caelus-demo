@@ -48,19 +48,19 @@ isRunning.Changed += async () =>
     {
          try
         {
-            await NgspiceInterop.InitNgspice(@$"* Closed-Loop 4-Bit SAR ADC (Pure Analog SPICE + JS Feedback)
-.param VREF=2,
-Vin ain 0 SIN(1 1 {inputFreqMHz}MEG)
+            await NgspiceInterop.InitNgspice(@$"* ==========================================================
+* Minimal Bcomparator
+* ==========================================================
+* 1. DC Input Voltage
+Vin ain 0 1.5
 
-S1 ain sample_and_hold sample 0 SW_MOD
-Chold sample_and_hold 0 10p
+* 2. Comparator checking if Vin > 1.25V
+Bcomparator node_comparator 0 v = (v(ain) > 1.25) ? 1 : 0
 
-.model SW_MOD SW(Vt=1.65 Ron=10 Roff=1G)
-Vdac vdac 0 EXTERNAL
-Bcomparator comparator 0 V = 1.65 * (1 + tanh(1000 * (V(sample_and_hold) - V(vdac))))
+* 3. Save only the nodes you want, then run .op
+.print v(ain) v(node_comparator)
+.op
 
-.save v(sample) v(clk) v(comparator) v(sample_and_hold) v(vdac)
-.tran 25n 25u
 .end
 ", msg => Console.WriteLine($"c#: {msg}"));
             await VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
