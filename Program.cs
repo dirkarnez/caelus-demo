@@ -8,6 +8,7 @@ using Aprillz.MewUI.Controls;
 using Aprillz.MewUI.MewCharts.Views; // chart controls + series (CartesianChart, LineSeries<T>, ...)
 
 using LiveChartsCore.Measure;
+using Aprillz.MewUI.MewCharts;
 
 [assembly: SupportedOSPlatform("browser")]
 
@@ -121,8 +122,15 @@ await Application.Create()
                     new CartesianChart
                     {
                         Series = [ inputSignalValuesSeries, adcValuesSeries ],
+                        YAxes = [
+                            new Axis
+                            {
+                                MinLimit = 0,
+                                MaxLimit = 2
+                            }
+                        ],
                         LegendPosition = LegendPosition.Right
-                    }.Height(300),
+                    }.Height(1000),
                     new ToggleButton()
                         .BindIsChecked(isRunning)
                         .Content(new TextBlock().BindText(isRunning, running => running ? "Stop and reset" : "Start the ADC until t = 50ns"))
