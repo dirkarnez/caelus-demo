@@ -41,10 +41,10 @@ isRunning.Changed += async () =>
         simTimer?.Stop();
         simTimer = null;
 
-        // inputSignalValues.Clear();
-        // adcValues.Clear();
+        inputSignalValues.Clear();
+        adcValues.Clear();
 
-        // index.Value = 0;
+        index.Value = 0;
         return;
     }
     else
@@ -129,7 +129,7 @@ await Application.Create()
                     }.Height(300),
                     new ToggleButton()
                         .BindIsChecked(isRunning)
-                        .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the ADC" : "Start the ADC until t = 50ns"))
+                        .Content(new TextBlock().BindText(isRunning, running => running ? "Stop and reset" : "Start the ADC until t = 50ns"))
                 )
         ))
     .RunAsync();
