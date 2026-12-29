@@ -139,8 +139,8 @@ await Application.Create()
                         YAxes = [
                             new Axis
                             {
-                                MinLimit = 0,
-                                MaxLimit = 2
+                                MinLimit = -0.2f,
+                                MaxLimit = 2.2f
                             }
                         ],
                         LegendPosition = LegendPosition.Right
