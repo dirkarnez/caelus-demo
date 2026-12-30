@@ -163,6 +163,10 @@ await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
 
 await Application.Create()
     .BuildMainWindow(() => new Window()
+        .OnLoaded(() =>
+        {
+            logs.Add($"[{isRunning.Value}] Initializing");
+        })
         .Padding(16)
         .Content(
             new ScrollViewer()
@@ -200,8 +204,6 @@ await Application.Create()
             )
         ))
     .RunAsync();
-
-logs.Add($"[{isRunning.Value}] Initializing");
 
 partial class NgspiceInterop
 {
