@@ -85,6 +85,8 @@ isRunning.Changed += async () =>
             index.Value = 0;
             VerilogInterop.Start();
 
+            logs.Add($"[{isRunning.Value}] Initialization done");
+
             simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
