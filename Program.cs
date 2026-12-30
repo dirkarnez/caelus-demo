@@ -94,11 +94,14 @@ isRunning.Changed += async () =>
                     x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
 
-                    if (!VerilogInterop.IsRunning() && !VerilogInterop.IsDone())
+                    if (!VerilogInterop.IsRunning())
                     {
-                        VerilogInterop.Start();
-                        logs.Add($"[clk = {index.Value}] not running, starting, gives 0");
-                        adcValues.Add(0);
+                        if (!VerilogInterop.IsDone())
+                        {
+                            VerilogInterop.Start();
+                            logs.Add($"[clk = {index.Value}] not running and not done, starting, set 0");
+                            adcValues.Add(0);
+                        }
                     }
                     else
                     {
