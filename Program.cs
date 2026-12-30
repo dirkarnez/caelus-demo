@@ -36,7 +36,7 @@ var inputSignalValuesSeries = new LineSeries<double> {
 
 var adcValues = new ObservableCollection<double>();
 var adcValuesSeries = new LineSeries<double> { 
-    Name = "SAR ADC output", 
+    Name = "naive 4-bit SAR ADC output", 
     Values = adcValues,
     // Displays the X value on the tooltip header/line
     XToolTipLabelFormatter = point => $"X: {point.Coordinate.SecondaryValue}",
@@ -124,6 +124,7 @@ await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
 
 await Application.Create()
     .BuildMainWindow(() => new Window()
+        .Resizable(1356, 720)
         .Padding(16)
         .Content(
             new StackPanel()
