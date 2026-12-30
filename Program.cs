@@ -17,8 +17,8 @@ MewVGBrowserBackend.Register();
 
 DispatcherTimer? simTimer = null;
 
-double inputFreqMHz = 20;
-double samplingFreqMHz = 1000;
+const double inputFreqMHz = 20;
+const double samplingFreqMHz = 1000;
 // double dt = 1e-9; // 1 ns step (1 GSa/s)
 
 string node = "node_comparator";
@@ -51,6 +51,8 @@ var index = new ObservableValue<int>(0);
 double x = 0;
 double cacheXByFakeSampleAndHold = 0;
 double targetVoltageLevel = 0;
+
+var logs = new ObservableCollection<string>();
 
 
 Func<int, double> calculateAnalogOutput = (bitPattern) => 2 * (bitPattern / Math.Pow(2, SAR_ADC_RESOLUTION));
@@ -118,7 +120,7 @@ isRunning.Changed += async () =>
                         {
                             // receive bit pattern
                             targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
-                            
+
                             NgspiceInterop.Run(@$"* Voltage comparison
 Vin ain 0 {cacheXByFakeSampleAndHold}
 Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
@@ -187,14 +189,21 @@ await Application.Create()
                     new ToggleButton()
                         .BindIsChecked(isRunning)
                         .Content(new TextBlock().BindText(isRunning, running => running ? "Stop the timer" : "Start the ADC until t = 50ns")),
-                    new ScrollViewer()
-                    .VerticalScroll(ScrollMode.Auto)
-                    .Content(
-                        new StackPanel()
-                            .Vertical()
-                            .Spacing(6)
-                            .Children(Enumerable.Range(1, 15).Select(i => new TextBlock().Text($"Line {i} - The quick brown fox jumps over the lazy dog.")).ToArray())
-                    )
+                    new ItemsControl()
+                        .Items(logs) // Automatically observes ObservableCollection<string>
+                        .ItemTemplate(
+                            build: _ => new TextBlock().Margin(0, 3),
+                            bind: (TextBlock view, string item) => view.Text = item
+                        )
+        // Replaces Spacing(6)
+                    // new ScrollViewer()
+                    // .VerticalScroll(ScrollMode.Auto)
+                    // .Content(
+                    //     new StackPanel()
+                    //         .Vertical()
+                    //         .Spacing(6)
+                    //         .Children(Enumerable.Range(1, 15).Select(i => new TextBlock().Text($"Line {i} - The quick brown fox jumps over the lazy dog.")).ToArray())
+                    // )
                 )
             )
         ))
