@@ -55,9 +55,6 @@ double targetVoltageLevel = 0;
 VerilogInterop.Init();
 // VerilogInterop.Run(msg => Console.WriteLine($"c#: {msg}"));
 
-index.Value = 0;
-VerilogInterop.Start();
-
 var logs = new ObservableCollection<string>();
 
 Func<int, double> calculateAnalogOutput = (bitPattern) => 2 * (bitPattern / Math.Pow(2, SAR_ADC_RESOLUTION));
@@ -68,7 +65,7 @@ isRunning.Changed += async () =>
     if (!isRunning.Value)
     {
         simTimer?.Stop();
-        
+
         return;
     }
     else
@@ -91,42 +88,51 @@ isRunning.Changed += async () =>
                     x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
 
-                    if  (VerilogInterop.IsDone())
+                    if (!VerilogInterop.IsRunning())
                     {
-                        adcValues.Add(calculateAnalogOutput(VerilogInterop.GetADCCode()));
-                        cacheXByFakeSampleAndHold = 0;
+                        VerilogInterop.Start();
+                        adcValues.Add(0);
                     }
                     else
                     {
-                        if (VerilogInterop.ShouldSample())
+                        if  (VerilogInterop.IsDone())
                         {
-                            // put x to variable
-                            cacheXByFakeSampleAndHold = x;
+                            adcValues.Add(calculateAnalogOutput(VerilogInterop.GetADCCode()));
+                            cacheXByFakeSampleAndHold = 0;
                         }
                         else
                         {
-                            // receive bit pattern
-                            targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
-
-                            NgspiceInterop.Run(@$"* Voltage comparison
-Vin ain 0 {cacheXByFakeSampleAndHold}
-Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
-.print v(ain) v({node})
-.op
-.end
-", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltageAsBoolean =>
+                            if (VerilogInterop.ShouldSample())
                             {
-                                if (digitalVoltageAsBoolean == 0)
+                                // put x to variable
+                                cacheXByFakeSampleAndHold = x;
+                            }
+                            else
+                            {
+                                // receive bit pattern
+                                targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
+
+                                NgspiceInterop.Run(@$"* Voltage comparison
+    Vin ain 0 {cacheXByFakeSampleAndHold}
+    Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
+    .print v(ain) v({node})
+    .op
+    .end
+    ", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltageAsBoolean =>
                                 {
-                                    VerilogInterop.SetLessThan();
-                                }
-                                else if (digitalVoltageAsBoolean == 1)
-                                {
-                                    VerilogInterop.SetMoreThan();
-                                }
-                            });
+                                    if (digitalVoltageAsBoolean == 0)
+                                    {
+                                        VerilogInterop.SetLessThan();
+                                    }
+                                    else if (digitalVoltageAsBoolean == 1)
+                                    {
+                                        VerilogInterop.SetMoreThan();
+                                    }
+                                });
+                            }
+
+                            adcValues.Add(0);
                         }
-                        adcValues.Add(0);
                     }
                 }
 
@@ -213,6 +219,14 @@ partial class VerilogInterop
     [SupportedOSPlatform("browser")]
     [JSImport("start", "VerilogInterop")]
     public static partial void Start();
+
+    [SupportedOSPlatform("browser")]
+    [JSImport("tick", "VerilogInterop")]
+    public static partial void Tick();
+
+    [SupportedOSPlatform("browser")]
+    [JSImport("isRunning", "VerilogInterop")]
+    public static partial bool IsRunning();
 
     [SupportedOSPlatform("browser")]
     [JSImport("shouldSample", "VerilogInterop")]

@@ -4,10 +4,17 @@ globalThis.verilogBackend = await createDigitalBackend();
 
 export function init() {
     globalThis.verilogBackend._sim_init();
-
 }
 
 export function start() {
+
+}
+
+export function tick() {
+    globalThis.verilogBackend.sim_tick();
+}
+
+export function isRunning() {
 
 }
 
@@ -36,6 +43,6 @@ export function isDone() {
 }
 
 export function free() {
-
+    globalThis.verilogBackend._sim_free();
 }
 

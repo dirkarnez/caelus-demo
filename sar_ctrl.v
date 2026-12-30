@@ -4,11 +4,21 @@ module sar_ctrl (
     input  wire       clk,
     input  wire       rst_n,
     input  wire       start,
+
     input  wire       analog_comparison_out,  // Analog comparator result (1 if Vin > Vdac)
     output reg  [BITS - 1:0] dac_out,   // Trial code sent to DAC
     output reg  [BITS - 1:0] result,    // Final latched ADC digital output
+    output reg        is_running,        
     output reg        eoc        // End-of-Conversion flag
 );
+
+    always @(posedge clk) 
+    begin
+
+    end
+
+
+
   /*
     reg [2:0] bit_idx; // Tracks which bit (7 down to 0) is being tested
     reg       busy;
