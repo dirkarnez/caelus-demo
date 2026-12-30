@@ -94,7 +94,7 @@ isRunning.Changed += async () =>
                     x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
 
-                    if (!VerilogInterop.IsRunning())
+                    if (!VerilogInterop.IsRunning() && !VerilogInterop.IsDone())
                     {
                         VerilogInterop.Start();
                         logs.Add($"[clk = {index.Value}] not running, starting, gives 0");
@@ -138,6 +138,7 @@ isRunning.Changed += async () =>
                                     {
                                         VerilogInterop.SetMoreThan();
                                     }
+                                    logs.Add($"[clk = {index.Value}] DAC, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
                                 });
                             }
 
