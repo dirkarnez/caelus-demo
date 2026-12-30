@@ -94,11 +94,7 @@ isRunning.Changed += async () =>
                     x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
 
-                    if (index.Value == 0)
-                    {
-                        logs.Add($"[clk = {index.Value}] starting, set 0");
-                        VerilogInterop.Start();
-                    }
+                    VerilogInterop.Start();
 
                     if (!VerilogInterop.IsDone())
                     {
@@ -106,7 +102,7 @@ isRunning.Changed += async () =>
                         {
                             // put x to variable
                             cacheXByFakeSampleAndHold = x;
-                            logs.Add($"[clk = {index.Value}] ShouldSample {cacheXByFakeSampleAndHold}, set 0");
+                            logs.Add($"[clk = {index.Value}] ShouldSample cache {cacheXByFakeSampleAndHold}, set 0");
                         }
                         else
                         {
