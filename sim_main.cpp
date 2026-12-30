@@ -11,8 +11,18 @@ EMSCRIPTEN_KEEPALIVE
 void sim_init() {
     if (!context_ptr) {
         context_ptr = new VerilatedContext;
-        dut = new Vsar_ctrl{context_ptr};
     }
+
+    if (!dut) {
+        dut = new Vsar_ctrl{context_ptr}; // Link model to contextp
+    }
+
+    dut->clk = 0;
+    dut->rst_n = 0; // Apply reset initially
+    dut->eval();
+
+    dut->rst_n = 1; // Release reset
+    dut->eval();
 }
 
 EMSCRIPTEN_KEEPALIVE

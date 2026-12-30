@@ -1,10 +1,12 @@
 module sar_ctrl (
-    input  wire       clk,       // Clock driven from C++ / JS
-    input  wire       rst_n,     // Active-low synchronous reset
-    input  wire       start,     // Pulse high to begin conversion
-    input  wire       comp_out,  // Analog comparator result (1 if Vin > Vdac)
-    output reg  [7:0] dac_out,   // Trial code sent to DAC
-    output reg  [7:0] result,    // Final latched ADC digital output
+    parameter		  BITS = 4;
+
+    input  wire       clk,
+    input  wire       rst_n,
+    input  wire       start,
+    input  wire       analog_comparison_out,  // Analog comparator result (1 if Vin > Vdac)
+    output reg  [BITS - 1:0] dac_out,   // Trial code sent to DAC
+    output reg  [BITS - 1:0] result,    // Final latched ADC digital output
     output reg        eoc        // End-of-Conversion flag
 );
   /*
@@ -12,7 +14,6 @@ module sar_ctrl (
     reg       busy;
 
     always @(posedge clk) begin
-  
         if (!rst_n) begin
             dac_out <= 8'b0;
             result  <= 8'b0;
@@ -49,8 +50,9 @@ endmodule
 
 
 /*
+
 module adc(Clk, Comp, Start, Sample, Done, Result);
-   parameter		     Bits=4;
+
 
    input wire                Clk, Comp, Start;
    output reg		     Sample, Done;
@@ -58,14 +60,6 @@ module adc(Clk, Comp, Start, Sample, Done, Result);
 
    reg [Bits - 1 : 0]	     SR;
    reg			     Running;
-
-   initial begin
-      $display("ADC simulation starting");
-      Done = 0;
-      Sample = 0;
-      Result = 0;
-      Running = 0;
-   end
 
    always @(posedge(Clk)) begin
       if (Running) begin
