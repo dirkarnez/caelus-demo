@@ -118,6 +118,7 @@ isRunning.Changed += async () =>
                         {
                             // receive bit pattern
                             targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
+                            
                             NgspiceInterop.Run(@$"* Voltage comparison
 Vin ain 0 {cacheXByFakeSampleAndHold}
 Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
