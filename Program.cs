@@ -105,7 +105,7 @@ isRunning.Changed += async () =>
                         if  (VerilogInterop.IsDone())
                         {
                             double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
-                            logs.Add($"[clk = {index.Value}] done set {result}");
+                            logs.Add($"[clk = {index.Value}] done set {result}, clean cache");
                             adcValues.Add(result);
                             cacheXByFakeSampleAndHold = 0;
                         }
