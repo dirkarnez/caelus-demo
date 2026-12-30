@@ -168,7 +168,7 @@ await Application.Create()
                 .Spacing(8)
                 .Children(
                     new Label()
-                        .Text($"Caelus Demo (C# with Aprillz.MewUI GUI ported to WebAssembly, verilator-emscripten-ported verilog code co-simulation ngspice Spice circuit simulator)\nNaive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation\n(x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, clk={(1/1000e6)/1e-9}ns, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
+                        .Text($"Caelus Demo (C# with Aprillz.MewUI reactive GUI ported to WebAssembly, verilator-emscripten-ported verilog code co-simulation ngspice Spice circuit simulator)\nNaive {SAR_ADC_RESOLUTION}-bit SAR DAC simulation\n(x-axis: nanoseconds, y-axis: voltage, Sampling Frequency: {samplingFreqMHz}MHz, clk={(1/1000e6)/1e-9}ns, input: {inputFreqMHz}MHz unit sine wave with unit DC-bias)")
                         .FontSize(18)
                         .Bold(),
                     new CartesianChart
