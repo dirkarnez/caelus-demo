@@ -66,6 +66,7 @@ isRunning.Changed += async () =>
     {
         simTimer?.Stop();
         VerilogInterop.Free();
+        VerilogInterop.Init();
         return;
     }
     else
@@ -82,6 +83,7 @@ isRunning.Changed += async () =>
                 if (index.Value > 50)
                 {
                     isRunning.Value = false;
+                    return;
                 }
                 else
                 {
