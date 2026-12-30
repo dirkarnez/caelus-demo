@@ -52,6 +52,12 @@ double x = 0;
 double cacheXByFakeSampleAndHold = 0;
 double targetVoltageLevel = 0;
 
+VerilogInterop.Init();
+// VerilogInterop.Run(msg => Console.WriteLine($"c#: {msg}"));
+
+index.Value = 0;
+VerilogInterop.Start();
+
 var logs = new ObservableCollection<string>();
 
 Func<int, double> calculateAnalogOutput = (bitPattern) => 2 * (bitPattern / Math.Pow(2, SAR_ADC_RESOLUTION));
@@ -62,29 +68,18 @@ isRunning.Changed += async () =>
     if (!isRunning.Value)
     {
         simTimer?.Stop();
-        simTimer = null;
-
-        // inputSignalValues.Clear();
-        // adcValues.Clear();
-
-        // index.Value = 0;
+        
         return;
     }
     else
     {
         try
         {
-            if (!isRunning.Value) {
-                return;
+            if (simTimer == null)
+            {
+                simTimer = new DispatcherTimer().IntervalMs(50);
             }
 
-            VerilogInterop.Init();
-            // VerilogInterop.Run(msg => Console.WriteLine($"c#: {msg}"));
-
-            index.Value = 0;
-            VerilogInterop.Start();
-
-            simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
                 if (index.Value > 50)
