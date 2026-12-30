@@ -66,7 +66,7 @@ isRunning.Changed += async () =>
     {
          try
         {
-            VerilogInterop.InitVerilog(msg => Console.WriteLine($"c#: {msg}"));
+            VerilogInterop.Run(msg => Console.WriteLine($"c#: {msg}"));
 
             if (!isRunning.Value) {
                 return;
@@ -160,6 +160,7 @@ partial class NgspiceInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnNgspice", "NgspiceInterop")]
+
     public static partial void Run(
         string netlist,
         string targetNode,
@@ -172,7 +173,8 @@ partial class VerilogInterop
 {
     [SupportedOSPlatform("browser")]
     [JSImport("simulationOnVerilog", "VerilogInterop")]
-    public static partial void InitVerilog(
+    
+    public static partial void Run(
         [JSMarshalAs<JSType.Function<JSType.String>>] Action<string> onLog
     );
 }
