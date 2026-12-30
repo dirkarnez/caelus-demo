@@ -12,9 +12,10 @@ VL_ATTR_COLD void Vsar_ctrl___024root___eval_static(Vsar_ctrl___024root* vlSelf)
     vlSelfRef.__Vtrigprevexpr___TOP__clk__0 = vlSelfRef.__VprimaryPorts.clk;
     vlSelfRef.__Vtrigprevexpr___TOP__reset_n__0 = vlSelfRef.__VprimaryPorts.reset_n;
     vlSelfRef.__Vtrigprevexpr___TOP__start__0 = vlSelfRef.__VprimaryPorts.start;
-    vlSelfRef.__Vtrigprevexpr___TOP__analog_comparison_input__0 
-        = vlSelfRef.__VprimaryPorts.analog_comparison_input;
+    vlSelfRef.__Vtrigprevexpr___TOP__analog_comparison_output__0 
+        = vlSelfRef.__VprimaryPorts.analog_comparison_output;
     vlSelfRef.__Vtrigprevexpr___TOP__clk__1 = vlSelfRef.__VprimaryPorts.clk;
+    vlSelfRef.__Vtrigprevexpr___TOP__reset_n__1 = vlSelfRef.__VprimaryPorts.reset_n;
 }
 
 VL_ATTR_COLD void Vsar_ctrl___024root___eval_initial(Vsar_ctrl___024root* vlSelf) {
@@ -158,7 +159,7 @@ VL_ATTR_COLD void Vsar_ctrl___024root___dump_triggers__ico(const ::VlUnpacked<::
         VL_DBG_MSGS("         '" + tag + "' region trigger index 2 is active: @( start)\n");
     }
     if ((1U & (::IData)((triggers[0U] >> 3U)))) {
-        VL_DBG_MSGS("         '" + tag + "' region trigger index 3 is active: @( analog_comparison_input)\n");
+        VL_DBG_MSGS("         '" + tag + "' region trigger index 3 is active: @( analog_comparison_output)\n");
     }
     if ((1U & (::IData)(triggers[1U]))) {
         VL_DBG_MSGS("         '" + tag + "' region trigger index 64 is active: Internal 'ico' trigger - first iteration\n");
@@ -178,6 +179,9 @@ VL_ATTR_COLD void Vsar_ctrl___024root___dump_triggers__act(const ::VlUnpacked<::
     if ((1U & (::IData)(triggers[0U]))) {
         VL_DBG_MSGS("         '" + tag + "' region trigger index 0 is active: @(posedge clk)\n");
     }
+    if ((1U & (::IData)((triggers[0U] >> 1U)))) {
+        VL_DBG_MSGS("         '" + tag + "' region trigger index 1 is active: @(negedge reset_n)\n");
+    }
 }
 #endif  // VL_DEBUG
 
@@ -190,12 +194,12 @@ VL_ATTR_COLD void Vsar_ctrl___024root___ctor_var_reset(Vsar_ctrl___024root* vlSe
     vlSelf->__VprimaryPorts.clk = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16707436170211756652ull);
     vlSelf->__VprimaryPorts.reset_n = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 14129604614540204776ull);
     vlSelf->__VprimaryPorts.start = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 9867861323841650631ull);
-    vlSelf->__VprimaryPorts.analog_comparison_input = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 17313659676301195709ull);
-    vlSelf->__VprimaryPorts.dac_out = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 12421210923126852229ull);
+    vlSelf->__VprimaryPorts.analog_comparison_output = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 3996914121922179432ull);
     vlSelf->__VprimaryPorts.result = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 16664408842984530663ull);
     vlSelf->__VprimaryPorts.is_running = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 12415945465996400478ull);
     vlSelf->__VprimaryPorts.should_sample = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 15233162461662587500ull);
     vlSelf->__VprimaryPorts.eoc = VL_SCOPED_RAND_RESET_I(1, __VscopeHash, 16348098840470589605ull);
+    vlSelf->sar_ctrl__DOT__shift_register = VL_SCOPED_RAND_RESET_I(4, __VscopeHash, 340060484524039947ull);
     vlSelf->__VstlTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VstlTriggered.data(), sizeof(vlSelf->__VstlTriggered[0]), 1);
     vlSelf->__VicoTriggered[0] = 0;
@@ -203,10 +207,11 @@ VL_ATTR_COLD void Vsar_ctrl___024root___ctor_var_reset(Vsar_ctrl___024root* vlSe
     vlSelf->__Vtrigprevexpr___TOP__clk__0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__reset_n__0 = 0;
     vlSelf->__Vtrigprevexpr___TOP__start__0 = 0;
-    vlSelf->__Vtrigprevexpr___TOP__analog_comparison_input__0 = 0;
+    vlSelf->__Vtrigprevexpr___TOP__analog_comparison_output__0 = 0;
     vlSelf->__VactTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VactTriggered.data(), sizeof(vlSelf->__VactTriggered[0]), 1);
     vlSelf->__Vtrigprevexpr___TOP__clk__1 = 0;
+    vlSelf->__Vtrigprevexpr___TOP__reset_n__1 = 0;
     vlSelf->__VnbaTriggered[0] = 0;
     VL_UNPACKED_FILL(vlSelf->__VnbaTriggered.data(), sizeof(vlSelf->__VnbaTriggered[0]), 1);
 }

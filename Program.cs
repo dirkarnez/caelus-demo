@@ -15,6 +15,11 @@ using Aprillz.MewUI.MewCharts;
 BrowserPlatform.Register();
 MewVGBrowserBackend.Register();
 
+
+await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
+
+await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
+
 DispatcherTimer? simTimer = null;
 
 const double inputFreqMHz = 20;
@@ -65,8 +70,8 @@ isRunning.Changed += async () =>
     if (!isRunning.Value)
     {
         simTimer?.Stop();
-        VerilogInterop.Free();
-        VerilogInterop.Init();
+        // VerilogInterop.Free();
+        // VerilogInterop.Init();
         return;
     }
     else
@@ -153,10 +158,6 @@ isRunning.Changed += async () =>
     }
 };
 
-
-await JSHost.ImportAsync("NgspiceInterop", "../ngspice-wrapper.mjs");
-
-await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
 
 await Application.Create()
     .BuildMainWindow(() => new Window()

@@ -16,8 +16,7 @@ Vsar_ctrl::Vsar_ctrl(VerilatedContext* _vcontextp__, const char* _vcname__, bool
     , clk{vlSymsp->vlInst.TOP.__VprimaryPorts.clk}
     , reset_n{vlSymsp->vlInst.TOP.__VprimaryPorts.reset_n}
     , start{vlSymsp->vlInst.TOP.__VprimaryPorts.start}
-    , analog_comparison_input{vlSymsp->vlInst.TOP.__VprimaryPorts.analog_comparison_input}
-    , dac_out{vlSymsp->vlInst.TOP.__VprimaryPorts.dac_out}
+    , analog_comparison_output{vlSymsp->vlInst.TOP.__VprimaryPorts.analog_comparison_output}
     , result{vlSymsp->vlInst.TOP.__VprimaryPorts.result}
     , is_running{vlSymsp->vlInst.TOP.__VprimaryPorts.is_running}
     , should_sample{vlSymsp->vlInst.TOP.__VprimaryPorts.should_sample}

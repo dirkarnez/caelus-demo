@@ -1,37 +1,61 @@
 import createDigitalBackend from "./sar-adc-digital-emscripten-prebuilt/sim_main.js";
 
-globalThis.verilogBackend = await createDigitalBackend();
+try {
+    globalThis.verilogBackend = await createDigitalBackend();
+} catch (e) {
+    console.error(`cannot import verilogBackend`)
+}
 
 export function init() {
+    console.log(`[verilog-wrapper] init`);
     globalThis.verilogBackend._sim_init();
-
 }
 
 export function start() {
+    console.log(`[verilog-wrapper] start`);
+    globalThis.verilogBackend._sim_start();
+}
 
+export function tick() {
+    console.log(`[verilog-wrapper] tick`);
+    return globalThis.verilogBackend._sim_tick();
+}
+
+export function isRunning() {
+    console.log(`[verilog-wrapper] isRunning`);
+    return globalThis.verilogBackend._sim_get_is_running();
 }
 
 export function shouldSample() {
-    return true;
+    console.log(`[verilog-wrapper] shouldSample`);
+    return globalThis.verilogBackend._sim_get_should_sample();
 }
 
 export function getADCCode() {
-    return 0b11111;
+    console.log(`[verilog-wrapper] getADCCode`);
+    return isDone() ? globalThis.verilogBackend._sim_get_result() : 0;
 }
 
 export function getDACCode() {
-    return 0b11111; 
+    console.log(`[verilog-wrapper] getDACCode`);
+    return globalThis.verilogBackend._sim_get_result();
 }
 
 export function setLessThan() {
-
+    globalThis.verilogBackend._sim_set_analog_comparison_output(0);
 }
 
 export function setMoreThan() {
-
+    globalThis.verilogBackend._sim_set_analog_comparison_output(1);
 }
 
 export function isDone() {
-    return true
+    console.log(`[verilog-wrapper] isDone`);
+    return globalThis.verilogBackend._sim_get_eoc();
+}
+
+export function free() {
+    console.log(`[verilog-wrapper] free`);
+    globalThis.verilogBackend._sim_free();
 }
 

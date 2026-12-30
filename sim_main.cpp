@@ -18,7 +18,20 @@ void sim_init() {
     }
 
     dut->clk = 0;
-    dut->reset_n = 1; // Apply reset initially
+    dut->start = 0;
+    dut->reset_n = 1;
+    dut->eval();
+
+    dut->reset_n = 0; 
+    dut->eval();
+    
+    dut->reset_n = 1;
+    dut->eval();
+}
+
+EMSCRIPTEN_KEEPALIVE
+void sim_start() {
+    if (dut) dut->start = 1;
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -37,25 +50,31 @@ void sim_tick() {
 }
 
 
-// EMSCRIPTEN_KEEPALIVE
-// void sim_set_a(uint32_t val) {
-//     if (dut) dut->a = val;
-// }
+EMSCRIPTEN_KEEPALIVE
+uint32_t sim_get_is_running() {
+    return dut ? dut->is_running : 0;
+}
 
-// EMSCRIPTEN_KEEPALIVE
-// void sim_set_b(uint32_t val) {
-//     if (dut) dut->b = val;
-// }
+EMSCRIPTEN_KEEPALIVE
+uint32_t sim_get_should_sample() {
+    return dut ? dut->should_sample : 0;
+}
 
-// EMSCRIPTEN_KEEPALIVE
-// uint32_t sim_get_sum() {
-//     return dut ? dut->sum : 0;
-// }
+EMSCRIPTEN_KEEPALIVE
+uint32_t sim_get_eoc() {
+    return dut ? dut->eoc : 0;
+}
 
-// EMSCRIPTEN_KEEPALIVE
-// uint32_t sim_get_carry_out() {
-//     return dut ? dut->carry_out : 0;
-// }
+EMSCRIPTEN_KEEPALIVE
+uint32_t sim_get_result() {
+    return dut ? dut->result : 0;
+}
+
+EMSCRIPTEN_KEEPALIVE
+void sim_set_analog_comparison_output(uint32_t val) {
+    if (dut) dut->analog_comparison_output = val;
+}
+
 
 EMSCRIPTEN_KEEPALIVE
 void sim_free() {

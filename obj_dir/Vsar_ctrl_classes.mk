@@ -32,7 +32,6 @@ VM_CLASSES_FAST += \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization
 VM_CLASSES_SLOW += \
-  Vsar_ctrl__ConstPool__0__Slow \
   Vsar_ctrl___024root__Slow \
   Vsar_ctrl___024root__0__Slow \
 
