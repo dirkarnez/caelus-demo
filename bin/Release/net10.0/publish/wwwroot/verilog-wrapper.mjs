@@ -23,12 +23,12 @@ export function tick() {
 
 export function isRunning() {
     console.log(`[verilog-wrapper] isRunning`);
-    return globalThis.verilogBackend._sim_get_is_running();
+    return globalThis.verilogBackend._sim_get_is_running() == 1;
 }
 
 export function shouldSample() {
     console.log(`[verilog-wrapper] shouldSample`);
-    return globalThis.verilogBackend._sim_get_should_sample();
+    return globalThis.verilogBackend._sim_get_should_sample() == 1;
 }
 
 export function getADCCode() {
@@ -51,7 +51,7 @@ export function setMoreThan() {
 
 export function isDone() {
     console.log(`[verilog-wrapper] isDone`);
-    return globalThis.verilogBackend._sim_get_eoc();
+    return globalThis.verilogBackend._sim_get_eoc() == 1;
 }
 
 export function free() {
