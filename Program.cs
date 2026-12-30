@@ -94,59 +94,53 @@ isRunning.Changed += async () =>
                     x = Math.Sin(2 * Math.PI * inputFreqMHz * 1e6 * (index.Value * 1e-9)) + 1;
                     inputSignalValues.Add(x);
 
-                    if (!VerilogInterop.IsRunning())
+                    if (index.Value == 0)
                     {
-                        if (!VerilogInterop.IsDone())
-                        {
-                            VerilogInterop.Start();
-                            logs.Add($"[clk = {index.Value}] not running and not done, starting, set 0");
-                            adcValues.Add(0);
-                        }
+                        logs.Add($"[clk = {index.Value}] starting, set 0");
+                        VerilogInterop.Start();
                     }
-                    else
+
+                    if (!VerilogInterop.IsDone())
                     {
-                        if  (VerilogInterop.IsDone())
+                        if (VerilogInterop.ShouldSample())
                         {
-                            double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
-                            logs.Add($"[clk = {index.Value}] done set {result}, clean cache");
-                            adcValues.Add(result);
-                            cacheXByFakeSampleAndHold = 0;
+                            // put x to variable
+                            cacheXByFakeSampleAndHold = x;
+                            logs.Add($"[clk = {index.Value}] ShouldSample {cacheXByFakeSampleAndHold}, set 0");
                         }
                         else
                         {
-                            if (VerilogInterop.ShouldSample())
-                            {
-                                // put x to variable
-                                cacheXByFakeSampleAndHold = x;
-                                logs.Add($"[clk = {index.Value}] running, cached {cacheXByFakeSampleAndHold}");
-                            }
-                            else
-                            {
-                                // receive bit pattern
-                                targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
+                            // receive bit pattern
+                            targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
 
-                                NgspiceInterop.Run(@$"* Voltage comparison
-    Vin ain 0 {cacheXByFakeSampleAndHold}
-    Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
-    .print v(ain) v({node})
-    .op
-    .end
-    ", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltageAsBoolean =>
+                            NgspiceInterop.Run(@$"* Voltage comparison
+Vin ain 0 {cacheXByFakeSampleAndHold}
+Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
+.print v(ain) v({node})
+.op
+.end
+", node, debugMessage => Console.WriteLine($"ngspice: {debugMessage}"), digitalVoltageAsBoolean =>
+                            {
+                                if (digitalVoltageAsBoolean == 0)
                                 {
-                                    if (digitalVoltageAsBoolean == 0)
-                                    {
-                                        VerilogInterop.SetLessThan();
-                                    }
-                                    else if (digitalVoltageAsBoolean == 1)
-                                    {
-                                        VerilogInterop.SetMoreThan();
-                                    }
-                                    logs.Add($"[clk = {index.Value}] DAC, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
-                                });
-                            }
-
-                            adcValues.Add(0);
+                                    VerilogInterop.SetLessThan();
+                                }
+                                else if (digitalVoltageAsBoolean == 1)
+                                {
+                                    VerilogInterop.SetMoreThan();
+                                }
+                                logs.Add($"[clk = {index.Value}] DAC, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
+                            });
                         }
+
+                        adcValues.Add(0);
+                    }
+                    else
+                    {
+                        double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
+                        logs.Add($"[clk = {index.Value}] done set {result}, clean cache");
+                        adcValues.Add(result);
+                        cacheXByFakeSampleAndHold = 0;
                     }
                 }
                 
