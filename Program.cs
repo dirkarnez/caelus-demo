@@ -55,6 +55,7 @@ var index = new ObservableValue<int>(0);
 
 double x = 0;
 double cacheXByFakeSampleAndHold = 0;
+double previousADCResult = 0;
 
 VerilogInterop.Init();
 
@@ -102,7 +103,7 @@ isRunning.Changed += async () =>
                             // put x to variable
                             cacheXByFakeSampleAndHold = x;
                             logs.Add($"[clk = {index.Value}] ShouldSample cache {cacheXByFakeSampleAndHold}, set 0");
-                            adcValues.Add(0);
+                            adcValues.Add(previousADCResult);
                         }
                         else
                         {
@@ -128,7 +129,7 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
 
                                 logs.Add($"[clk = {index.Value}] DAC {Convert.ToString(VerilogInterop.GetDACCode(), 2)}, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
                             });
-                            adcValues.Add(0);
+                            adcValues.Add(previousADCResult);
                         }
                     }
                     else
@@ -136,7 +137,7 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
                         double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
                         logs.Add($"[clk = {index.Value}] done set {result}, clean cache");
                         adcValues.Add(result);
-                        cacheXByFakeSampleAndHold = 0;
+                        previousADCResult = result;
                     }
                 }
                 
