@@ -49,7 +49,6 @@ void sim_tick() {
     }
 }
 
-
 EMSCRIPTEN_KEEPALIVE
 uint32_t sim_get_is_running() {
     return dut ? dut->is_running : 0;

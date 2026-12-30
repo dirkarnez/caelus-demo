@@ -30,6 +30,7 @@ module sar_ctrl #(
             is_running  <= 1'b1;
             should_sample  <= 1'b1;
             shift_register <= {BITS{1'b0}};
+            eoc         <= 1'b0;
         end 
         else if (is_running)
         begin

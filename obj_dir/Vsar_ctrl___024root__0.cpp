@@ -113,15 +113,15 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__should_sample_1 = 0;
                     ::CData/*3:0*/ __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2;
                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 = 0;
-                    ::CData/*3:0*/ __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3;
-                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3 = 0;
+                    ::CData/*3:0*/ __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4;
+                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4 = 0;
                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__should_sample_1 
                         = vlSelfRef.__VprimaryPorts.should_sample;
                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__is_running_0 
                         = vlSelfRef.__VprimaryPorts.is_running;
                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 
                         = vlSelfRef.sar_ctrl__DOT__shift_register;
-                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3 
+                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4 
                         = vlSelfRef.__VprimaryPorts.result;
                     if (vlSelfRef.__VprimaryPorts.reset_n) {
                         if (((::IData)(vlSelfRef.__VprimaryPorts.start) 
@@ -129,6 +129,7 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                             __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__should_sample_1 = 1U;
                             __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__is_running_0 = 1U;
                             __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 = 0U;
+                            vlSelfRef.__VprimaryPorts.eoc = 0U;
                         } else if (vlSelfRef.__VprimaryPorts.is_running) {
                             if (vlSelfRef.__VprimaryPorts.should_sample) {
                                 __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__should_sample_1 = 0U;
@@ -142,6 +143,7 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                             if ((1U & (~ (::IData)(vlSelfRef.__VprimaryPorts.should_sample)))) {
                                 if ((1U == (::IData)(vlSelfRef.sar_ctrl__DOT__shift_register))) {
                                     __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__is_running_0 = 0U;
+                                    vlSelfRef.__VprimaryPorts.eoc = 1U;
                                 }
                             }
                         }
@@ -149,10 +151,10 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                                       & (~ (::IData)(vlSelfRef.__VprimaryPorts.is_running)))))) {
                             if (vlSelfRef.__VprimaryPorts.is_running) {
                                 if (vlSelfRef.__VprimaryPorts.should_sample) {
-                                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3 
-                                        = (8U | (::IData)(__Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3));
+                                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4 
+                                        = (8U | (::IData)(__Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4));
                                 } else {
-                                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3 
+                                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4 
                                         = (((::IData)(vlSelfRef.__VprimaryPorts.analog_comparison_output)
                                              ? (::IData)(vlSelfRef.__VprimaryPorts.result)
                                              : ((::IData)(vlSelfRef.__VprimaryPorts.result) 
@@ -160,22 +162,17 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                                            | ((::IData)(vlSelfRef.sar_ctrl__DOT__shift_register) 
                                               >> 1U));
                                 }
-                                if ((1U & (~ (::IData)(vlSelfRef.__VprimaryPorts.should_sample)))) {
-                                    if ((1U == (::IData)(vlSelfRef.sar_ctrl__DOT__shift_register))) {
-                                        vlSelfRef.__VprimaryPorts.eoc = 1U;
-                                    }
-                                }
                             }
                         }
                     } else {
                         __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__should_sample_1 = 0U;
                         __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__is_running_0 = 0U;
                         __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 = 0U;
-                        __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3 = 0U;
+                        __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4 = 0U;
                         vlSelfRef.__VprimaryPorts.eoc = 0U;
                     }
                     vlSelfRef.__VprimaryPorts.result 
-                        = __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_3;
+                        = __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__result_4;
                     vlSelfRef.sar_ctrl__DOT__shift_register 
                         = __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2;
                     vlSelfRef.__VprimaryPorts.is_running 
