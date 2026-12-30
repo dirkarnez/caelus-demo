@@ -1,29 +1,37 @@
 import createDigitalBackend from "./sar-adc-digital-emscripten-prebuilt/sim_main.js";
 
-globalThis.verilog = await createDigitalBackend();
+globalThis.verilogBackend = await createDigitalBackend();
 
 export function init() {
-    
+    globalThis.verilogBackend._sim_init();
+
 }
-
-// export function simulationOnVerilog(onLog) {
-//     console.log(`Verilog init`);
-// }
-
 
 export function start() {
 
 }
 
-export function clk() {
+export function shouldSample() {
+    return true;
+}
 
+export function getADCCode() {
+    return 0b11111;
 }
 
 export function getDACCode() {
+    return 0b11111; 
+}
+
+export function setLessThan() {
 
 }
 
-export function isEndOfConversion() {
+export function setMoreThan() {
 
+}
+
+export function isDone() {
+    return true
 }
 
