@@ -129,7 +129,7 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
                             });
                         }
 
-                        adcValues.Add(0);
+                        adcValues.Add(cacheXByFakeSampleAndHold);
                     }
                     else
                     {
