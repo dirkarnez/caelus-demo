@@ -124,10 +124,12 @@ await JSHost.ImportAsync("VerilogInterop", "../verilog-wrapper.mjs");
 
 await Application.Create()
     .BuildMainWindow(() => new Window()
-        .Resizable(1356, 720)
         .Padding(16)
         .Content(
-            new StackPanel()
+            new ScrollViewer()
+            .VerticalScroll(ScrollMode.Auto)
+            .Content(
+                new StackPanel()
                 .Spacing(8)
                 .Children(
                     new Label()
@@ -150,6 +152,7 @@ await Application.Create()
                         .BindIsChecked(isRunning)
                         .Content(new TextBlock().BindText(isRunning, running => running ? "Stop and reset" : "Start the ADC until t = 50ns"))
                 )
+            )
         ))
     .RunAsync();
 
