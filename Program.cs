@@ -84,18 +84,9 @@ isRunning.Changed += async () =>
             index.Value = 0;
             VerilogInterop.Start();
 
-            logs.Add($"[{isRunning.Value}] Initialization done");
-
             simTimer = new DispatcherTimer().IntervalMs(50);
             simTimer.OnTick(() =>
             {
-                /*
-                1. clk
-                2. get dac code
-                3. c# calculate voltage level
-                4. ngspice gives true or false
-                5. 
-                */
                 if (index.Value > 50)
                 {
                     isRunning.Value = false;
@@ -144,6 +135,7 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
                     }
                 }
 
+                logs.Add($"[clk = {index.Value}]");
                 index.Value++;
             });
             simTimer.Start();
@@ -165,7 +157,7 @@ await Application.Create()
     .BuildMainWindow(() => new Window()
         .OnLoaded(() =>
         {
-            logs.Add($"[{isRunning.Value}] Initializing");
+            logs.Add($"[clk = {index.Value}] Idle");
         })
         .Padding(16)
         .Content(
