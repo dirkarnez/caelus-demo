@@ -135,7 +135,7 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
                     else
                     {
                         double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
-                        logs.Add($"[clk = {index.Value}] done set {result}, clean cache");
+                        logs.Add($"[clk = {index.Value}] done set {result}");
                         adcValues.Add(result);
                         previousADCResult = result;
                     }
