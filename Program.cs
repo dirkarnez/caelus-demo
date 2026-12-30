@@ -55,7 +55,6 @@ var index = new ObservableValue<int>(0);
 
 double x = 0;
 double cacheXByFakeSampleAndHold = 0;
-double targetVoltageLevel = 0;
 
 VerilogInterop.Init();
 
@@ -107,7 +106,7 @@ isRunning.Changed += async () =>
                         else
                         {
                             // receive bit pattern
-                            targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
+                            double targetVoltageLevel = calculateAnalogOutput(VerilogInterop.GetDACCode());
 
                             NgspiceInterop.Run(@$"* Voltage comparison
 Vin ain 0 {cacheXByFakeSampleAndHold}
@@ -125,7 +124,8 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
                                 {
                                     VerilogInterop.SetMoreThan();
                                 }
-                                logs.Add($"[clk = {index.Value}] DAC, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
+
+                                logs.Add($"[clk = {index.Value}] DAC {Convert.ToString(VerilogInterop.GetDACCode(), 2)}, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
                             });
                         }
 
