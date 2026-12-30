@@ -58,7 +58,6 @@ double cacheXByFakeSampleAndHold = 0;
 double targetVoltageLevel = 0;
 
 VerilogInterop.Init();
-// VerilogInterop.Run(msg => Console.WriteLine($"c#: {msg}"));
 
 var logs = new ObservableCollection<string>();
 
@@ -98,13 +97,16 @@ isRunning.Changed += async () =>
                     if (!VerilogInterop.IsRunning())
                     {
                         VerilogInterop.Start();
+                        logs.Add($"[clk = {index.Value}] not running, starting, gives 0");
                         adcValues.Add(0);
                     }
                     else
                     {
                         if  (VerilogInterop.IsDone())
                         {
-                            adcValues.Add(calculateAnalogOutput(VerilogInterop.GetADCCode()));
+                            double result = calculateAnalogOutput(VerilogInterop.GetADCCode());
+                            logs.Add($"[clk = {index.Value}] done set {result}");
+                            adcValues.Add(result);
                             cacheXByFakeSampleAndHold = 0;
                         }
                         else
@@ -113,6 +115,7 @@ isRunning.Changed += async () =>
                             {
                                 // put x to variable
                                 cacheXByFakeSampleAndHold = x;
+                                logs.Add($"[clk = {index.Value}] running, cached {cacheXByFakeSampleAndHold}");
                             }
                             else
                             {
@@ -142,8 +145,7 @@ isRunning.Changed += async () =>
                         }
                     }
                 }
-
-                logs.Add($"[clk = {index.Value}]");
+                
                 index.Value++;
 
                 VerilogInterop.Tick();
