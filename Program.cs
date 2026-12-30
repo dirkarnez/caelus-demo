@@ -65,7 +65,7 @@ isRunning.Changed += async () =>
     if (!isRunning.Value)
     {
         simTimer?.Stop();
-
+        VerilogInterop.Free();
         return;
     }
     else
@@ -138,6 +138,8 @@ isRunning.Changed += async () =>
 
                 logs.Add($"[clk = {index.Value}]");
                 index.Value++;
+
+                VerilogInterop.Tick();
             });
             simTimer.Start();
         }
@@ -251,4 +253,8 @@ partial class VerilogInterop
     [SupportedOSPlatform("browser")]
     [JSImport("isDone", "VerilogInterop")]
     public static partial bool IsDone();
+
+    [SupportedOSPlatform("browser")]
+    [JSImport("free", "VerilogInterop")]
+    public static partial void Free();
 }
