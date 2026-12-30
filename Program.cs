@@ -102,6 +102,7 @@ isRunning.Changed += async () =>
                             // put x to variable
                             cacheXByFakeSampleAndHold = x;
                             logs.Add($"[clk = {index.Value}] ShouldSample cache {cacheXByFakeSampleAndHold}, set 0");
+                            adcValues.Add(0);
                         }
                         else
                         {
@@ -127,9 +128,8 @@ Bcomparator node_comparator 0 v = (v(ain) > {targetVoltageLevel}) ? 1 : 0
 
                                 logs.Add($"[clk = {index.Value}] DAC {Convert.ToString(VerilogInterop.GetDACCode(), 2)}, cached {cacheXByFakeSampleAndHold} > {targetVoltageLevel} = {digitalVoltageAsBoolean} ");
                             });
+                            adcValues.Add(0);
                         }
-
-                        adcValues.Add(cacheXByFakeSampleAndHold);
                     }
                     else
                     {
