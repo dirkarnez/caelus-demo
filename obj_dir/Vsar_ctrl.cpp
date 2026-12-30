@@ -14,11 +14,13 @@ Vsar_ctrl::Vsar_ctrl(VerilatedContext* _vcontextp__, const char* _vcname__, bool
     , vlSymsp{new Vsar_ctrl__Syms(contextp(), this, _vcname__, _vcisRoot__)}
     , m_evalLoop{*this, /*convergeLimit:*/ 10000}
     , clk{vlSymsp->vlInst.TOP.__VprimaryPorts.clk}
-    , rst_n{vlSymsp->vlInst.TOP.__VprimaryPorts.rst_n}
+    , reset_n{vlSymsp->vlInst.TOP.__VprimaryPorts.reset_n}
     , start{vlSymsp->vlInst.TOP.__VprimaryPorts.start}
-    , comp_out{vlSymsp->vlInst.TOP.__VprimaryPorts.comp_out}
+    , analog_comparison_input{vlSymsp->vlInst.TOP.__VprimaryPorts.analog_comparison_input}
     , dac_out{vlSymsp->vlInst.TOP.__VprimaryPorts.dac_out}
     , result{vlSymsp->vlInst.TOP.__VprimaryPorts.result}
+    , is_running{vlSymsp->vlInst.TOP.__VprimaryPorts.is_running}
+    , should_sample{vlSymsp->vlInst.TOP.__VprimaryPorts.should_sample}
     , eoc{vlSymsp->vlInst.TOP.__VprimaryPorts.eoc}
     , rootp{&(vlSymsp->vlInst.TOP)}
 {

@@ -32,11 +32,13 @@ class alignas(VL_CACHE_LINE_BYTES) Vsar_ctrl VL_NOT_FINAL : public VerilatedMode
     // The application code writes and reads these signals to
     // propagate new values into/out from the Verilated model.
     VL_IN8(&clk,0,0);
-    VL_IN8(&rst_n,0,0);
+    VL_IN8(&reset_n,0,0);
     VL_IN8(&start,0,0);
-    VL_IN8(&comp_out,0,0);
-    VL_OUT8(&dac_out,7,0);
-    VL_OUT8(&result,7,0);
+    VL_IN8(&analog_comparison_input,0,0);
+    VL_OUT8(&dac_out,3,0);
+    VL_OUT8(&result,3,0);
+    VL_OUT8(&is_running,0,0);
+    VL_OUT8(&should_sample,0,0);
     VL_OUT8(&eoc,0,0);
 
     // CELLS

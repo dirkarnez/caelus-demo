@@ -18,7 +18,7 @@ void sim_init() {
     }
 
     dut->clk = 0;
-    dut->rst_n = 1; // Apply reset initially
+    dut->reset_n = 1; // Apply reset initially
 }
 
 EMSCRIPTEN_KEEPALIVE
@@ -27,12 +27,12 @@ void sim_tick() {
         // Rising edge (0 -> 1)
         dut->clk = 1;
         dut->eval();
-        contextp->timeInc(1);
+        context_ptr->timeInc(1);
 
         // Falling edge (1 -> 0)
         dut->clk = 0;
         dut->eval();
-        contextp->timeInc(1);
+        context_ptr->timeInc(1);
     }
 }
 

@@ -1,23 +1,56 @@
-module sar_ctrl (
-    parameter		  BITS = 4;
-
+module sar_ctrl #(
+    // 1. Parameters go here (inside #( ... ))
+    parameter BITS = 4
+) (
     input  wire       clk,
-    input  wire       rst_n,
+    input  wire       reset_n,
     input  wire       start,
 
-    input  wire       analog_comparison_out,  // Analog comparator result (1 if Vin > Vdac)
+    input  wire       analog_comparison_input,  // Analog comparator result (1 if Vin > Vdac)
     output reg  [BITS - 1:0] dac_out,   // Trial code sent to DAC
     output reg  [BITS - 1:0] result,    // Final latched ADC digital output
-    output reg        is_running,        
+    output reg        is_running,      
+    output reg        should_sample,        
     output reg        eoc        // End-of-Conversion flag
 );
 
+    reg [BITS - 1 : 0]	     SR;
+    
     always @(posedge clk) 
     begin
-
+        if (!reset_n)
+        begin
+            dac_out <= {BITS{1'b0}};
+            result      <= {BITS{1'b0}};
+            is_running  <= 1'b0;
+            eoc         <= 1'b0;
+        end
+        else if (start && !is_running) 
+        begin
+            is_running  <= 1'b1;
+            should_sample  <= 1'b1;
+        end 
+        else if (is_running)
+        begin
+            if(should_sample)
+            begin
+                should_sample  <= 1'b0;
+                // 1000
+            end
+            else
+            begin
+                // //0100
+                // //0010
+                // //0001
+                // if ()
+                // begin
+                //     is_running  <= 1'b0;
+                //     eoc         <= 1'b0;
+                // end
+            end
+        end
     end
-
-
+endmodule
 
   /*
     reg [2:0] bit_idx; // Tracks which bit (7 down to 0) is being tested
@@ -55,43 +88,6 @@ module sar_ctrl (
         end
         
     end*/
-endmodule
 
 
 
-/*
-
-module adc(Clk, Comp, Start, Sample, Done, Result);
-
-
-   input wire                Clk, Comp, Start;
-   output reg		     Sample, Done;
-   output reg [Bits - 1 : 0] Result;
-
-   reg [Bits - 1 : 0]	     SR;
-   reg			     Running;
-
-   always @(posedge(Clk)) begin
-      if (Running) begin
-        if (Sample) begin
-            Sample <= 0;
-            SR[Bits - 1] <= 1;
-            Result[Bits - 1] <= 1;
-        end else if (SR != 0) begin
-            Result <= (Comp ? (Result & ~SR) : Result) | (SR >> 1);
-            SR <= SR >> 1;
-            if (SR == 1) begin
-            Running <= 0;
-            Done <= 1;
-            end
-        end
-      end else if (Start) begin
-            Running <= 1;
-            Sample <= 1;
-            Done <= 0;
-            SR <= 0;
-            Result <= 0;
-      end
-   end
-endmodule
-*/
