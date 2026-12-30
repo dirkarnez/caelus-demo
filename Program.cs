@@ -54,7 +54,6 @@ double targetVoltageLevel = 0;
 
 var logs = new ObservableCollection<string>();
 
-
 Func<int, double> calculateAnalogOutput = (bitPattern) => 2 * (bitPattern / Math.Pow(2, SAR_ADC_RESOLUTION));
 
 var isRunning = new ObservableValue<bool>(false);
@@ -197,19 +196,12 @@ await Application.Create()
                             build: _ => new TextBlock().Margin(0, 3),
                             bind: (TextBlock view, string item) => view.Text = item
                         )
-        // Replaces Spacing(6)
-                    // new ScrollViewer()
-                    // .VerticalScroll(ScrollMode.Auto)
-                    // .Content(
-                    //     new StackPanel()
-                    //         .Vertical()
-                    //         .Spacing(6)
-                    //         .Children(Enumerable.Range(1, 15).Select(i => new TextBlock().Text($"Line {i} - The quick brown fox jumps over the lazy dog.")).ToArray())
-                    // )
                 )
             )
         ))
     .RunAsync();
+
+logs.Add($"[{isRunning.Value}] Initializing");
 
 partial class NgspiceInterop
 {
