@@ -139,6 +139,9 @@ bool Vsar_ctrl___024root___eval_nba(Vsar_ctrl___024root* vlSelf) {
                                 __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 
                                     = ((::IData)(vlSelfRef.sar_ctrl__DOT__shift_register) 
                                        >> 1U);
+                                if ((1U == (::IData)(vlSelfRef.sar_ctrl__DOT__shift_register))) {
+                                    __Vinline_0__eval_body__nba___Vinline_0__nba_sequent__TOP__0___Vdly__sar_ctrl__DOT__shift_register_2 = 0U;
+                                }
                             }
                             if ((1U & (~ (::IData)(vlSelfRef.__VprimaryPorts.should_sample)))) {
                                 if ((1U == (::IData)(vlSelfRef.sar_ctrl__DOT__shift_register))) {

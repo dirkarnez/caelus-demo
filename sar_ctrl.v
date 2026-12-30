@@ -48,6 +48,7 @@ module sar_ctrl #(
 
                 if (shift_register == 1)
                 begin
+                    shift_register <= {BITS{1'b0}};
                     is_running  <= 1'b0;
                     eoc         <= 1'b1;
                 end
